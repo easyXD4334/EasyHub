@@ -1,18 +1,14 @@
--- Version 0.3.2 21:26 2/3/2569
+-- Version 0.3.6 21:26 2/3/2569
+
 
 
 local Converted = {
-	["_BloxFruitTest"] = Instance.new("ScreenGui");
+	["_ScreenGui"] = Instance.new("ScreenGui");
 	["_Frame"] = Instance.new("Frame");
-	["_LocalScript"] = Instance.new("LocalScript");
 	["_Main"] = Instance.new("ScrollingFrame");
-	["_B"] = Instance.new("TextButton");
-	["_ToggleNoclipButton"] = Instance.new("LocalScript");
 	["_UIListLayout"] = Instance.new("UIListLayout");
-	["_A"] = Instance.new("TextButton");
-	["_ToggleSpeedButton"] = Instance.new("LocalScript");
 	["_Fly"] = Instance.new("TextButton");
-	["_ToggleFlyButton"] = Instance.new("LocalScript");
+	["_LocalScript"] = Instance.new("LocalScript");
 	["_MainButton"] = Instance.new("ScrollingFrame");
 	["_Main1"] = Instance.new("TextButton");
 	["_Tp"] = Instance.new("TextButton");
@@ -22,7 +18,6 @@ local Converted = {
 	["_NPC"] = Instance.new("TextButton");
 	["_Set"] = Instance.new("TextButton");
 	["_NPC1"] = Instance.new("ScrollingFrame");
-	["_TPTweeningHandle"] = Instance.new("LocalScript");
 	["_UIListLayout2"] = Instance.new("UIListLayout");
 	["_Event"] = Instance.new("BindableEvent");
 	["_Sanguine"] = Instance.new("TextButton");
@@ -31,15 +26,13 @@ local Converted = {
 	["_ZTest3"] = Instance.new("TextButton");
 	["_Value1"] = Instance.new("TextLabel");
 	["_God"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly"] = Instance.new("LocalScript");
 	["_Value2"] = Instance.new("TextLabel");
 	["_Elec"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly1"] = Instance.new("LocalScript");
 	["_Value3"] = Instance.new("TextLabel");
 	["_Dragon"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly2"] = Instance.new("LocalScript");
 	["_Value4"] = Instance.new("TextLabel");
-	["_A1"] = Instance.new("TextButton");
+	["_A"] = Instance.new("TextButton");
+	["_TweenHandle"] = Instance.new("LocalScript");
 	["_TpPlr1"] = Instance.new("ScrollingFrame");
 	["_UIListLayout3"] = Instance.new("UIListLayout");
 	["_Simple"] = Instance.new("TextButton");
@@ -47,108 +40,119 @@ local Converted = {
 	["_SelectPlayer"] = Instance.new("TextButton");
 	["_PlayerSelectDropdown"] = Instance.new("LocalScript");
 	["_Tween"] = Instance.new("TextButton");
-	["_TweenToPlayerButton"] = Instance.new("LocalScript");
+	["_LocalScript1"] = Instance.new("LocalScript");
 	["_Frame2"] = Instance.new("Frame");
 	["_TextLabel"] = Instance.new("TextLabel");
 	["_TextBox"] = Instance.new("TextBox");
 	["_SafeMode"] = Instance.new("TextButton");
-	["_ToggleSafeModeButton"] = Instance.new("LocalScript");
+	["_LocalScript2"] = Instance.new("LocalScript");
 	["_Frame3"] = Instance.new("Frame");
-	["_NearestPlayerGuiUpdater"] = Instance.new("LocalScript");
 	["_TextButton"] = Instance.new("TextButton");
+	["_LocalScript3"] = Instance.new("LocalScript");
 	["_TextLabel1"] = Instance.new("TextLabel");
 	["_ImageLabel"] = Instance.new("ImageLabel");
+	["_LocalScript4"] = Instance.new("LocalScript");
 	["_Frame4"] = Instance.new("Frame");
 	["_TextButton1"] = Instance.new("TextButton");
-	["_LocalScript1"] = Instance.new("LocalScript");
 	["_UIGridLayout"] = Instance.new("UIGridLayout");
 	["_TextButton2"] = Instance.new("TextButton");
-	["_LocalScript2"] = Instance.new("LocalScript");
 	["_TextButton3"] = Instance.new("TextButton");
-	["_LocalScript3"] = Instance.new("LocalScript");
 	["_TextButton4"] = Instance.new("TextButton");
-	["_LocalScript4"] = Instance.new("LocalScript");
 	["_TextButton5"] = Instance.new("TextButton");
 	["_LocalScript5"] = Instance.new("LocalScript");
 	["_TextLabel2"] = Instance.new("TextLabel");
 	["_TextLabel3"] = Instance.new("TextLabel");
 	["_PvP1"] = Instance.new("ScrollingFrame");
-	["_LocalScript6"] = Instance.new("LocalScript");
 	["_UIListLayout4"] = Instance.new("UIListLayout");
 	["_Simple1"] = Instance.new("TextButton");
 	["_AFrame"] = Instance.new("Frame");
 	["_SelectPlayer1"] = Instance.new("TextButton");
-	["_PlayerSelectDropdown1"] = Instance.new("LocalScript");
-	["_A2"] = Instance.new("TextLabel");
+	["_A1"] = Instance.new("TextLabel");
 	["_B2Test"] = Instance.new("TextLabel");
 	["_C"] = Instance.new("TextButton");
-	["_ToggleButton"] = Instance.new("LocalScript");
+	["_LocalScript6"] = Instance.new("LocalScript");
 	["_F"] = Instance.new("TextLabel");
 	["_B0"] = Instance.new("TextButton");
 	["_G"] = Instance.new("TextButton");
-	["_ShowOtherPlayerNamesOnClick"] = Instance.new("LocalScript");
+	["_LocalScript7"] = Instance.new("LocalScript");
 	["_B1Test"] = Instance.new("TextButton");
-	["_ToggleButton1"] = Instance.new("LocalScript");
+	["_LocalScript8"] = Instance.new("LocalScript");
 	["_C1Test"] = Instance.new("TextButton");
-	["_ToggleButton2"] = Instance.new("LocalScript");
+	["_LocalScript9"] = Instance.new("LocalScript");
 	["_E1"] = Instance.new("TextButton");
-	["_ToggleButton3"] = Instance.new("LocalScript");
+	["_LocalScript10"] = Instance.new("LocalScript");
 	["_D"] = Instance.new("TextButton");
-	["_ToggleButton4"] = Instance.new("LocalScript");
+	["_LocalScript11"] = Instance.new("LocalScript");
+	["_LocalScript12"] = Instance.new("LocalScript");
 	["_Setting"] = Instance.new("ScrollingFrame");
 	["_UIListLayout5"] = Instance.new("UIListLayout");
 	["_Simple2"] = Instance.new("TextButton");
 	["_AFrame1"] = Instance.new("Frame");
 	["_TextLabel4"] = Instance.new("TextLabel");
 	["_TextBox1"] = Instance.new("TextBox");
-	["_A3"] = Instance.new("TextLabel");
+	["_A2"] = Instance.new("TextLabel");
 	["_BFrame"] = Instance.new("Frame");
 	["_TextLabel5"] = Instance.new("TextLabel");
 	["_TextBox2"] = Instance.new("TextBox");
-	["_C1"] = Instance.new("TextLabel");
-	["_D1"] = Instance.new("TextButton");
-	["_ConfirmAndRemoveScreenGui"] = Instance.new("LocalScript");
+	["_D1"] = Instance.new("TextLabel");
+	["_E"] = Instance.new("TextButton");
+	["_LocalScript13"] = Instance.new("LocalScript");
+	["_C1"] = Instance.new("Frame");
+	["_UIGridLayout1"] = Instance.new("UIGridLayout");
+	["_TextButton6"] = Instance.new("TextButton");
+	["_LocalScript14"] = Instance.new("LocalScript");
+	["_TextButton7"] = Instance.new("TextButton");
+	["_LocalScript15"] = Instance.new("LocalScript");
+	["_B"] = Instance.new("Frame");
+	["_TextButton8"] = Instance.new("TextButton");
+	["_LocalScript16"] = Instance.new("LocalScript");
+	["_UIGridLayout2"] = Instance.new("UIGridLayout");
+	["_TextButton9"] = Instance.new("TextButton");
+	["_LocalScript17"] = Instance.new("LocalScript");
+	["_TextButton10"] = Instance.new("TextButton");
+	["_LocalScript18"] = Instance.new("LocalScript");
+	["_TextButton11"] = Instance.new("TextButton");
+	["_LocalScript19"] = Instance.new("LocalScript");
+	["_TextButton12"] = Instance.new("TextButton");
+	["_LocalScript20"] = Instance.new("LocalScript");
 	["_Icon"] = Instance.new("ImageLabel");
 	["_TextLabel6"] = Instance.new("TextLabel");
 	["_Theme1"] = Instance.new("ImageLabel");
 	["_TP"] = Instance.new("ScrollingFrame");
-	["_TPTweeningHandle1"] = Instance.new("LocalScript");
 	["_Porttown"] = Instance.new("TextButton");
 	["_Value5"] = Instance.new("TextLabel");
 	["_UIListLayout6"] = Instance.new("UIListLayout");
 	["_Claste on the sea"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly3"] = Instance.new("LocalScript");
-	["_Cake"] = Instance.new("TextButton");
 	["_Value6"] = Instance.new("TextLabel");
-	["_Tiki outpost"] = Instance.new("TextButton");
+	["_Cake"] = Instance.new("TextButton");
 	["_Value7"] = Instance.new("TextLabel");
-	["_Bone"] = Instance.new("TextButton");
+	["_Tiki outpost"] = Instance.new("TextButton");
 	["_Value8"] = Instance.new("TextLabel");
-	["_A4"] = Instance.new("TextButton");
-	["_GreatTree"] = Instance.new("TextButton");
+	["_Bone"] = Instance.new("TextButton");
 	["_Value9"] = Instance.new("TextLabel");
+	["_A3"] = Instance.new("TextButton");
+	["_GreatTree"] = Instance.new("TextButton");
+	["_Value10"] = Instance.new("TextLabel");
 	["_Event1"] = Instance.new("BindableEvent");
 	["_Z1"] = Instance.new("TextLabel");
 	["_ZTest1"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly4"] = Instance.new("LocalScript");
 	["_ZTest2"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly5"] = Instance.new("LocalScript");
 	["_ManTP"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly6"] = Instance.new("LocalScript");
-	["_Value10"] = Instance.new("TextLabel");
-	["_Mansion"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly7"] = Instance.new("LocalScript");
-	["_ZTest31"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly8"] = Instance.new("LocalScript");
 	["_Value11"] = Instance.new("TextLabel");
-	["_Top Tiki outpost"] = Instance.new("TextButton");
+	["_Mansion"] = Instance.new("TextButton");
 	["_Value12"] = Instance.new("TextLabel");
-	["_Chris"] = Instance.new("TextButton");
+	["_ZTest31"] = Instance.new("TextButton");
 	["_Value13"] = Instance.new("TextLabel");
+	["_Top Tiki outpost"] = Instance.new("TextButton");
+	["_Value14"] = Instance.new("TextLabel");
+	["_Chris"] = Instance.new("TextButton");
+	["_Value15"] = Instance.new("TextLabel");
 	["_Hydra"] = Instance.new("TextButton");
-	["_TeleportOnClickLocalOnly9"] = Instance.new("LocalScript");
-	["_TextButton6"] = Instance.new("TextButton");
-	["_LocalScript7"] = Instance.new("LocalScript");
+	["_Value16"] = Instance.new("TextLabel");
+	["_LocalScript21"] = Instance.new("LocalScript");
+	["_LocalScript22"] = Instance.new("LocalScript");
+	["_TextButton13"] = Instance.new("TextButton");
+	["_LocalScript23"] = Instance.new("LocalScript");
 	["_Main2"] = Instance.new("Frame");
 	["_MainCorner"] = Instance.new("UICorner");
 	["_Profile"] = Instance.new("Frame");
@@ -161,15 +165,13 @@ local Converted = {
 	["_HealthgreenCorner"] = Instance.new("UICorner");
 	["_ImageProfile"] = Instance.new("ImageLabel");
 	["_ImageProfileCorner"] = Instance.new("UICorner");
-	["_TeleportScript"] = Instance.new("LocalScript");
 }
 
 -- Properties:
 
-Converted["_BloxFruitTest"].ResetOnSpawn = false
-Converted["_BloxFruitTest"].ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Converted["_BloxFruitTest"].Name = "ScreenGui"
-Converted["_BloxFruitTest"].Parent = game.Players.LocalPlayer.PlayerGui
+Converted["_ScreenGui"].ResetOnSpawn = false
+Converted["_ScreenGui"].ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+Converted["_ScreenGui"].Parent = game:GetService("CoreGui")
 
 Converted["_Frame"].AnchorPoint = Vector2.new(0.5, 0.5)
 Converted["_Frame"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
@@ -179,7 +181,7 @@ Converted["_Frame"].BorderSizePixel = 4
 Converted["_Frame"].ClipsDescendants = true
 Converted["_Frame"].Position = UDim2.new(0.5, 0, 0.461149424, 0)
 Converted["_Frame"].Size = UDim2.new(0.578022063, 0, 0.793438017, 0)
-Converted["_Frame"].Parent = Converted["_BloxFruitTest"]
+Converted["_Frame"].Parent = Converted["_ScreenGui"]
 
 Converted["_Main"].ScrollBarImageColor3 = Color3.fromRGB(0, 0, 0)
 Converted["_Main"].Active = true
@@ -193,36 +195,8 @@ Converted["_Main"].Visible = false
 Converted["_Main"].Name = "Main"
 Converted["_Main"].Parent = Converted["_Frame"]
 
-Converted["_B"].Font = Enum.Font.SourceSans
-Converted["_B"].Text = "Noclip"
-Converted["_B"].TextColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_B"].TextScaled = true
-Converted["_B"].TextSize = 14
-Converted["_B"].TextWrapped = true
-Converted["_B"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_B"].BackgroundTransparency = 0.699999988079071
-Converted["_B"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_B"].BorderSizePixel = 0
-Converted["_B"].Size = UDim2.new(1, 0, 0.0500000007, 0)
-Converted["_B"].Name = "B"
-Converted["_B"].Parent = Converted["_Main"]
-
 Converted["_UIListLayout"].Padding = UDim.new(0.00499999989, 0)
 Converted["_UIListLayout"].Parent = Converted["_Main"]
-
-Converted["_A"].Font = Enum.Font.SourceSans
-Converted["_A"].Text = "Walk speed boost"
-Converted["_A"].TextColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_A"].TextScaled = true
-Converted["_A"].TextSize = 14
-Converted["_A"].TextWrapped = true
-Converted["_A"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_A"].BackgroundTransparency = 0.699999988079071
-Converted["_A"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_A"].BorderSizePixel = 0
-Converted["_A"].Size = UDim2.new(1, 0, 0.0500000007, 0)
-Converted["_A"].Name = "A"
-Converted["_A"].Parent = Converted["_Main"]
 
 Converted["_Fly"].Font = Enum.Font.SourceSans
 Converted["_Fly"].Text = "Fly: off"
@@ -498,19 +472,19 @@ Converted["_Value4"].Visible = false
 Converted["_Value4"].Name = "Value"
 Converted["_Value4"].Parent = Converted["_Dragon"]
 
-Converted["_A1"].Font = Enum.Font.SourceSans
-Converted["_A1"].Text = "Stop tween"
-Converted["_A1"].TextColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_A1"].TextScaled = true
-Converted["_A1"].TextSize = 14
-Converted["_A1"].TextWrapped = true
-Converted["_A1"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_A1"].BackgroundTransparency = 0.699999988079071
-Converted["_A1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_A1"].BorderSizePixel = 0
-Converted["_A1"].Size = UDim2.new(1, 0, 0.0500000007, 0)
-Converted["_A1"].Name = "A"
-Converted["_A1"].Parent = Converted["_NPC1"]
+Converted["_A"].Font = Enum.Font.SourceSans
+Converted["_A"].Text = "Stop tween"
+Converted["_A"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_A"].TextScaled = true
+Converted["_A"].TextSize = 14
+Converted["_A"].TextWrapped = true
+Converted["_A"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_A"].BackgroundTransparency = 0.699999988079071
+Converted["_A"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_A"].BorderSizePixel = 0
+Converted["_A"].Size = UDim2.new(1, 0, 0.0500000007, 0)
+Converted["_A"].Name = "A"
+Converted["_A"].Parent = Converted["_NPC1"]
 
 Converted["_TpPlr1"].ScrollBarImageColor3 = Color3.fromRGB(0, 0, 0)
 Converted["_TpPlr1"].Active = true
@@ -520,7 +494,6 @@ Converted["_TpPlr1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
 Converted["_TpPlr1"].BorderSizePixel = 0
 Converted["_TpPlr1"].Position = UDim2.new(0.288973391, 0, 0, 0)
 Converted["_TpPlr1"].Size = UDim2.new(0.711026549, 0, 1, 0)
-Converted["_TpPlr1"].Visible = false
 Converted["_TpPlr1"].Name = "TpPlr"
 Converted["_TpPlr1"].Parent = Converted["_Frame"]
 
@@ -682,7 +655,7 @@ Converted["_Frame4"].Name = "Frame4"
 Converted["_Frame4"].Parent = Converted["_TpPlr1"]
 
 Converted["_TextButton1"].Font = Enum.Font.SourceSans
-Converted["_TextButton1"].Text = "1"
+Converted["_TextButton1"].Text = "3"
 Converted["_TextButton1"].TextColor3 = Color3.fromRGB(255, 255, 255)
 Converted["_TextButton1"].TextScaled = true
 Converted["_TextButton1"].TextSize = 14
@@ -794,6 +767,7 @@ Converted["_PvP1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
 Converted["_PvP1"].BorderSizePixel = 0
 Converted["_PvP1"].Position = UDim2.new(0.288973391, 0, 0, 0)
 Converted["_PvP1"].Size = UDim2.new(0.711026549, 0, 1, 0)
+Converted["_PvP1"].Visible = false
 Converted["_PvP1"].Name = "PvP"
 Converted["_PvP1"].Parent = Converted["_Frame"]
 
@@ -837,20 +811,20 @@ Converted["_SelectPlayer1"].Size = UDim2.new(0.602852821, 0, 1.00000012, 0)
 Converted["_SelectPlayer1"].Name = "SelectPlayer"
 Converted["_SelectPlayer1"].Parent = Converted["_AFrame"]
 
-Converted["_A2"].Font = Enum.Font.SourceSans
-Converted["_A2"].Text = "Slient Aimbot"
-Converted["_A2"].TextColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_A2"].TextScaled = true
-Converted["_A2"].TextSize = 14
-Converted["_A2"].TextWrapped = true
-Converted["_A2"].TextXAlignment = Enum.TextXAlignment.Left
-Converted["_A2"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_A2"].BackgroundTransparency = 1
-Converted["_A2"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_A2"].BorderSizePixel = 0
-Converted["_A2"].Size = UDim2.new(1, 0, 0.0500000007, 0)
-Converted["_A2"].Name = "A"
-Converted["_A2"].Parent = Converted["_PvP1"]
+Converted["_A1"].Font = Enum.Font.SourceSans
+Converted["_A1"].Text = "Slient Aimbot"
+Converted["_A1"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_A1"].TextScaled = true
+Converted["_A1"].TextSize = 14
+Converted["_A1"].TextWrapped = true
+Converted["_A1"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_A1"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_A1"].BackgroundTransparency = 1
+Converted["_A1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_A1"].BorderSizePixel = 0
+Converted["_A1"].Size = UDim2.new(1, 0, 0.0500000007, 0)
+Converted["_A1"].Name = "A"
+Converted["_A1"].Parent = Converted["_PvP1"]
 
 Converted["_B2Test"].Font = Enum.Font.SourceSans
 Converted["_B2Test"].Text = ""
@@ -1046,20 +1020,20 @@ Converted["_TextBox1"].Position = UDim2.new(0.58315295, 0, 0, 0)
 Converted["_TextBox1"].Size = UDim2.new(0.384170413, 0, 1, 0)
 Converted["_TextBox1"].Parent = Converted["_AFrame1"]
 
-Converted["_A3"].Font = Enum.Font.SourceSans
-Converted["_A3"].Text = "Setting"
-Converted["_A3"].TextColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_A3"].TextScaled = true
-Converted["_A3"].TextSize = 14
-Converted["_A3"].TextWrapped = true
-Converted["_A3"].TextXAlignment = Enum.TextXAlignment.Left
-Converted["_A3"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_A3"].BackgroundTransparency = 1
-Converted["_A3"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_A3"].BorderSizePixel = 0
-Converted["_A3"].Size = UDim2.new(1, 0, 0.0500000007, 0)
-Converted["_A3"].Name = "A"
-Converted["_A3"].Parent = Converted["_Setting"]
+Converted["_A2"].Font = Enum.Font.SourceSans
+Converted["_A2"].Text = "Setting"
+Converted["_A2"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_A2"].TextScaled = true
+Converted["_A2"].TextSize = 14
+Converted["_A2"].TextWrapped = true
+Converted["_A2"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_A2"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_A2"].BackgroundTransparency = 1
+Converted["_A2"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_A2"].BorderSizePixel = 0
+Converted["_A2"].Size = UDim2.new(1, 0, 0.0500000007, 0)
+Converted["_A2"].Name = "A"
+Converted["_A2"].Parent = Converted["_Setting"]
 
 Converted["_BFrame"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
 Converted["_BFrame"].BackgroundTransparency = 0.5
@@ -1098,34 +1072,158 @@ Converted["_TextBox2"].Position = UDim2.new(0.58315295, 0, 0, 0)
 Converted["_TextBox2"].Size = UDim2.new(0.384170413, 0, 1, 0)
 Converted["_TextBox2"].Parent = Converted["_BFrame"]
 
-Converted["_C1"].Font = Enum.Font.SourceSans
-Converted["_C1"].Text = "Fix"
-Converted["_C1"].TextColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_C1"].TextScaled = true
-Converted["_C1"].TextSize = 14
-Converted["_C1"].TextWrapped = true
-Converted["_C1"].TextXAlignment = Enum.TextXAlignment.Left
-Converted["_C1"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_C1"].BackgroundTransparency = 1
+Converted["_D1"].Font = Enum.Font.SourceSans
+Converted["_D1"].Text = "Fix"
+Converted["_D1"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_D1"].TextScaled = true
+Converted["_D1"].TextSize = 14
+Converted["_D1"].TextWrapped = true
+Converted["_D1"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_D1"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_D1"].BackgroundTransparency = 1
+Converted["_D1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_D1"].BorderSizePixel = 0
+Converted["_D1"].Size = UDim2.new(1, 0, 0.0500000007, 0)
+Converted["_D1"].Name = "D"
+Converted["_D1"].Parent = Converted["_Setting"]
+
+Converted["_E"].Font = Enum.Font.SourceSans
+Converted["_E"].Text = "Unload User Interface"
+Converted["_E"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_E"].TextScaled = true
+Converted["_E"].TextSize = 14
+Converted["_E"].TextWrapped = true
+Converted["_E"].BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+Converted["_E"].BackgroundTransparency = 0.699999988079071
+Converted["_E"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_E"].BorderSizePixel = 0
+Converted["_E"].Size = UDim2.new(1, 0, 0.0500000007, 0)
+Converted["_E"].Name = "E"
+Converted["_E"].Parent = Converted["_Setting"]
+
+Converted["_C1"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_C1"].BackgroundTransparency = 0.699999988079071
 Converted["_C1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
 Converted["_C1"].BorderSizePixel = 0
 Converted["_C1"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_C1"].Name = "C"
 Converted["_C1"].Parent = Converted["_Setting"]
 
-Converted["_D1"].Font = Enum.Font.SourceSans
-Converted["_D1"].Text = "Unload User Interface"
-Converted["_D1"].TextColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_D1"].TextScaled = true
-Converted["_D1"].TextSize = 14
-Converted["_D1"].TextWrapped = true
-Converted["_D1"].BackgroundColor3 = Color3.fromRGB(255, 0, 0)
-Converted["_D1"].BackgroundTransparency = 0.699999988079071
-Converted["_D1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_D1"].BorderSizePixel = 0
-Converted["_D1"].Size = UDim2.new(1, 0, 0.0500000007, 0)
-Converted["_D1"].Name = "D"
-Converted["_D1"].Parent = Converted["_Setting"]
+Converted["_UIGridLayout1"].CellSize = UDim2.new(0.174999997, 0, 1, 0)
+Converted["_UIGridLayout1"].HorizontalAlignment = Enum.HorizontalAlignment.Center
+Converted["_UIGridLayout1"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIGridLayout1"].Parent = Converted["_C1"]
+
+Converted["_TextButton6"].Font = Enum.Font.SourceSans
+Converted["_TextButton6"].Text = "0"
+Converted["_TextButton6"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextButton6"].TextScaled = true
+Converted["_TextButton6"].TextSize = 14
+Converted["_TextButton6"].TextWrapped = true
+Converted["_TextButton6"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton6"].BackgroundTransparency = 0.699999988079071
+Converted["_TextButton6"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton6"].BorderSizePixel = 0
+Converted["_TextButton6"].Position = UDim2.new(0.19066295, 0, 0, 0)
+Converted["_TextButton6"].Size = UDim2.new(0.174520925, 0, 0.99999994, 0)
+Converted["_TextButton6"].Parent = Converted["_C1"]
+
+Converted["_TextButton7"].Font = Enum.Font.SourceSans
+Converted["_TextButton7"].Text = "400"
+Converted["_TextButton7"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextButton7"].TextScaled = true
+Converted["_TextButton7"].TextSize = 14
+Converted["_TextButton7"].TextWrapped = true
+Converted["_TextButton7"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton7"].BackgroundTransparency = 0.699999988079071
+Converted["_TextButton7"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton7"].BorderSizePixel = 0
+Converted["_TextButton7"].Position = UDim2.new(0.19066295, 0, 0, 0)
+Converted["_TextButton7"].Size = UDim2.new(0.174520925, 0, 0.99999994, 0)
+Converted["_TextButton7"].Parent = Converted["_C1"]
+
+Converted["_B"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_B"].BackgroundTransparency = 0.699999988079071
+Converted["_B"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_B"].BorderSizePixel = 0
+Converted["_B"].Size = UDim2.new(1, 0, 0.0500000007, 0)
+Converted["_B"].Name = "B"
+Converted["_B"].Parent = Converted["_Setting"]
+
+Converted["_TextButton8"].Font = Enum.Font.SourceSans
+Converted["_TextButton8"].Text = "200"
+Converted["_TextButton8"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextButton8"].TextScaled = true
+Converted["_TextButton8"].TextSize = 14
+Converted["_TextButton8"].TextWrapped = true
+Converted["_TextButton8"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton8"].BackgroundTransparency = 0.699999988079071
+Converted["_TextButton8"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton8"].BorderSizePixel = 0
+Converted["_TextButton8"].Position = UDim2.new(-6.78893703e-05, 0, 0, 0)
+Converted["_TextButton8"].Size = UDim2.new(0.174520925, 0, 0.99999994, 0)
+Converted["_TextButton8"].Parent = Converted["_B"]
+
+Converted["_UIGridLayout2"].CellSize = UDim2.new(0.174999997, 0, 1, 0)
+Converted["_UIGridLayout2"].HorizontalAlignment = Enum.HorizontalAlignment.Center
+Converted["_UIGridLayout2"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIGridLayout2"].Parent = Converted["_B"]
+
+Converted["_TextButton9"].Font = Enum.Font.SourceSans
+Converted["_TextButton9"].Text = "230"
+Converted["_TextButton9"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextButton9"].TextScaled = true
+Converted["_TextButton9"].TextSize = 14
+Converted["_TextButton9"].TextWrapped = true
+Converted["_TextButton9"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton9"].BackgroundTransparency = 0.699999988079071
+Converted["_TextButton9"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton9"].BorderSizePixel = 0
+Converted["_TextButton9"].Position = UDim2.new(-6.78893703e-05, 0, 0, 0)
+Converted["_TextButton9"].Size = UDim2.new(0.174520925, 0, 0.99999994, 0)
+Converted["_TextButton9"].Parent = Converted["_B"]
+
+Converted["_TextButton10"].Font = Enum.Font.SourceSans
+Converted["_TextButton10"].Text = "240"
+Converted["_TextButton10"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextButton10"].TextScaled = true
+Converted["_TextButton10"].TextSize = 14
+Converted["_TextButton10"].TextWrapped = true
+Converted["_TextButton10"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton10"].BackgroundTransparency = 0.699999988079071
+Converted["_TextButton10"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton10"].BorderSizePixel = 0
+Converted["_TextButton10"].Position = UDim2.new(0.19066295, 0, 0, 0)
+Converted["_TextButton10"].Size = UDim2.new(0.174520925, 0, 0.99999994, 0)
+Converted["_TextButton10"].Parent = Converted["_B"]
+
+Converted["_TextButton11"].Font = Enum.Font.SourceSans
+Converted["_TextButton11"].Text = "365"
+Converted["_TextButton11"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextButton11"].TextScaled = true
+Converted["_TextButton11"].TextSize = 14
+Converted["_TextButton11"].TextWrapped = true
+Converted["_TextButton11"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton11"].BackgroundTransparency = 0.699999988079071
+Converted["_TextButton11"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton11"].BorderSizePixel = 0
+Converted["_TextButton11"].Position = UDim2.new(0.19066295, 0, 0, 0)
+Converted["_TextButton11"].Size = UDim2.new(0.174520925, 0, 0.99999994, 0)
+Converted["_TextButton11"].Parent = Converted["_B"]
+
+Converted["_TextButton12"].Font = Enum.Font.SourceSans
+Converted["_TextButton12"].Text = "460"
+Converted["_TextButton12"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextButton12"].TextScaled = true
+Converted["_TextButton12"].TextSize = 14
+Converted["_TextButton12"].TextWrapped = true
+Converted["_TextButton12"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton12"].BackgroundTransparency = 0.699999988079071
+Converted["_TextButton12"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton12"].BorderSizePixel = 0
+Converted["_TextButton12"].Position = UDim2.new(0.19066295, 0, 0, 0)
+Converted["_TextButton12"].Size = UDim2.new(0.174520925, 0, 0.99999994, 0)
+Converted["_TextButton12"].Parent = Converted["_B"]
 
 Converted["_Icon"].Image = "rbxassetid://9242918215"
 Converted["_Icon"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -1218,6 +1316,18 @@ Converted["_Claste on the sea"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_Claste on the sea"].Name = "Claste on the sea"
 Converted["_Claste on the sea"].Parent = Converted["_TP"]
 
+Converted["_Value6"].Font = Enum.Font.SourceSans
+Converted["_Value6"].Text = "-5086, 315, -3159"
+Converted["_Value6"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value6"].TextSize = 14
+Converted["_Value6"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value6"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value6"].BorderSizePixel = 0
+Converted["_Value6"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value6"].Visible = false
+Converted["_Value6"].Name = "Value"
+Converted["_Value6"].Parent = Converted["_Claste on the sea"]
+
 Converted["_Cake"].Font = Enum.Font.SourceSans
 Converted["_Cake"].Text = "Cake"
 Converted["_Cake"].TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -1232,17 +1342,17 @@ Converted["_Cake"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_Cake"].Name = "Cake"
 Converted["_Cake"].Parent = Converted["_TP"]
 
-Converted["_Value6"].Font = Enum.Font.SourceSans
-Converted["_Value6"].Text = "-2119, 70, -12229"
-Converted["_Value6"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value6"].TextSize = 14
-Converted["_Value6"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_Value6"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value6"].BorderSizePixel = 0
-Converted["_Value6"].Size = UDim2.new(0, 200, 0, 50)
-Converted["_Value6"].Visible = false
-Converted["_Value6"].Name = "Value"
-Converted["_Value6"].Parent = Converted["_Cake"]
+Converted["_Value7"].Font = Enum.Font.SourceSans
+Converted["_Value7"].Text = "-2119, 70, -12229"
+Converted["_Value7"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value7"].TextSize = 14
+Converted["_Value7"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value7"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value7"].BorderSizePixel = 0
+Converted["_Value7"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value7"].Visible = false
+Converted["_Value7"].Name = "Value"
+Converted["_Value7"].Parent = Converted["_Cake"]
 
 Converted["_Tiki outpost"].Font = Enum.Font.SourceSans
 Converted["_Tiki outpost"].Text = "Tiki outpost"
@@ -1258,17 +1368,17 @@ Converted["_Tiki outpost"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_Tiki outpost"].Name = "Tiki outpost"
 Converted["_Tiki outpost"].Parent = Converted["_TP"]
 
-Converted["_Value7"].Font = Enum.Font.SourceSans
-Converted["_Value7"].Text = "-16455, 528, 449"
-Converted["_Value7"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value7"].TextSize = 14
-Converted["_Value7"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_Value7"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value7"].BorderSizePixel = 0
-Converted["_Value7"].Size = UDim2.new(0, 200, 0, 50)
-Converted["_Value7"].Visible = false
-Converted["_Value7"].Name = "Value"
-Converted["_Value7"].Parent = Converted["_Tiki outpost"]
+Converted["_Value8"].Font = Enum.Font.SourceSans
+Converted["_Value8"].Text = "-16455, 528, 449"
+Converted["_Value8"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value8"].TextSize = 14
+Converted["_Value8"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value8"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value8"].BorderSizePixel = 0
+Converted["_Value8"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value8"].Visible = false
+Converted["_Value8"].Name = "Value"
+Converted["_Value8"].Parent = Converted["_Tiki outpost"]
 
 Converted["_Bone"].Font = Enum.Font.SourceSans
 Converted["_Bone"].Text = "Bone"
@@ -1284,31 +1394,31 @@ Converted["_Bone"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_Bone"].Name = "Bone"
 Converted["_Bone"].Parent = Converted["_TP"]
 
-Converted["_Value8"].Font = Enum.Font.SourceSans
-Converted["_Value8"].Text = "-9513, 142, 5550"
-Converted["_Value8"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value8"].TextSize = 14
-Converted["_Value8"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_Value8"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value8"].BorderSizePixel = 0
-Converted["_Value8"].Size = UDim2.new(0, 200, 0, 50)
-Converted["_Value8"].Visible = false
-Converted["_Value8"].Name = "Value"
-Converted["_Value8"].Parent = Converted["_Bone"]
+Converted["_Value9"].Font = Enum.Font.SourceSans
+Converted["_Value9"].Text = "-9513, 142, 5550"
+Converted["_Value9"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value9"].TextSize = 14
+Converted["_Value9"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value9"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value9"].BorderSizePixel = 0
+Converted["_Value9"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value9"].Visible = false
+Converted["_Value9"].Name = "Value"
+Converted["_Value9"].Parent = Converted["_Bone"]
 
-Converted["_A4"].Font = Enum.Font.SourceSans
-Converted["_A4"].Text = "Stop tween"
-Converted["_A4"].TextColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_A4"].TextScaled = true
-Converted["_A4"].TextSize = 14
-Converted["_A4"].TextWrapped = true
-Converted["_A4"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_A4"].BackgroundTransparency = 0.699999988079071
-Converted["_A4"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_A4"].BorderSizePixel = 0
-Converted["_A4"].Size = UDim2.new(1, 0, 0.0500000007, 0)
-Converted["_A4"].Name = "A"
-Converted["_A4"].Parent = Converted["_TP"]
+Converted["_A3"].Font = Enum.Font.SourceSans
+Converted["_A3"].Text = "Stop tween"
+Converted["_A3"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_A3"].TextScaled = true
+Converted["_A3"].TextSize = 14
+Converted["_A3"].TextWrapped = true
+Converted["_A3"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_A3"].BackgroundTransparency = 0.699999988079071
+Converted["_A3"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_A3"].BorderSizePixel = 0
+Converted["_A3"].Size = UDim2.new(1, 0, 0.0500000007, 0)
+Converted["_A3"].Name = "A"
+Converted["_A3"].Parent = Converted["_TP"]
 
 Converted["_GreatTree"].Font = Enum.Font.SourceSans
 Converted["_GreatTree"].Text = "Great Tree"
@@ -1325,17 +1435,17 @@ Converted["_GreatTree"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_GreatTree"].Name = "GreatTree"
 Converted["_GreatTree"].Parent = Converted["_TP"]
 
-Converted["_Value9"].Font = Enum.Font.SourceSans
-Converted["_Value9"].Text = "3013, 2280, -7352"
-Converted["_Value9"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value9"].TextSize = 14
-Converted["_Value9"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_Value9"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value9"].BorderSizePixel = 0
-Converted["_Value9"].Size = UDim2.new(0, 200, 0, 50)
-Converted["_Value9"].Visible = false
-Converted["_Value9"].Name = "Value"
-Converted["_Value9"].Parent = Converted["_GreatTree"]
+Converted["_Value10"].Font = Enum.Font.SourceSans
+Converted["_Value10"].Text = "3013, 2280, -7352"
+Converted["_Value10"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value10"].TextSize = 14
+Converted["_Value10"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value10"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value10"].BorderSizePixel = 0
+Converted["_Value10"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value10"].Visible = false
+Converted["_Value10"].Name = "Value"
+Converted["_Value10"].Parent = Converted["_GreatTree"]
 
 Converted["_Event1"].Parent = Converted["_TP"]
 
@@ -1396,17 +1506,17 @@ Converted["_ManTP"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_ManTP"].Name = "ManTP"
 Converted["_ManTP"].Parent = Converted["_TP"]
 
-Converted["_Value10"].Font = Enum.Font.SourceSans
-Converted["_Value10"].Text = "-12608, 339, -7457"
-Converted["_Value10"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value10"].TextSize = 14
-Converted["_Value10"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_Value10"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value10"].BorderSizePixel = 0
-Converted["_Value10"].Size = UDim2.new(0, 200, 0, 50)
-Converted["_Value10"].Visible = false
-Converted["_Value10"].Name = "Value"
-Converted["_Value10"].Parent = Converted["_ManTP"]
+Converted["_Value11"].Font = Enum.Font.SourceSans
+Converted["_Value11"].Text = "-12608, 339, -7457"
+Converted["_Value11"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value11"].TextSize = 14
+Converted["_Value11"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value11"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value11"].BorderSizePixel = 0
+Converted["_Value11"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value11"].Visible = false
+Converted["_Value11"].Name = "Value"
+Converted["_Value11"].Parent = Converted["_ManTP"]
 
 Converted["_Mansion"].Font = Enum.Font.SourceSans
 Converted["_Mansion"].Text = "Mansion"
@@ -1422,6 +1532,18 @@ Converted["_Mansion"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_Mansion"].Name = "Mansion"
 Converted["_Mansion"].Parent = Converted["_TP"]
 
+Converted["_Value12"].Font = Enum.Font.SourceSans
+Converted["_Value12"].Text = "-12466, 376, -7542"
+Converted["_Value12"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value12"].TextSize = 14
+Converted["_Value12"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value12"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value12"].BorderSizePixel = 0
+Converted["_Value12"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value12"].Visible = false
+Converted["_Value12"].Name = "Value"
+Converted["_Value12"].Parent = Converted["_Mansion"]
+
 Converted["_ZTest31"].Font = Enum.Font.SourceSans
 Converted["_ZTest31"].Text = "Cafe"
 Converted["_ZTest31"].TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -1436,17 +1558,17 @@ Converted["_ZTest31"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_ZTest31"].Name = "ZTest3"
 Converted["_ZTest31"].Parent = Converted["_TP"]
 
-Converted["_Value11"].Font = Enum.Font.SourceSans
-Converted["_Value11"].Text = "-382, 73, 355"
-Converted["_Value11"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value11"].TextSize = 14
-Converted["_Value11"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_Value11"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value11"].BorderSizePixel = 0
-Converted["_Value11"].Size = UDim2.new(0, 200, 0, 50)
-Converted["_Value11"].Visible = false
-Converted["_Value11"].Name = "Value"
-Converted["_Value11"].Parent = Converted["_ZTest31"]
+Converted["_Value13"].Font = Enum.Font.SourceSans
+Converted["_Value13"].Text = "-382, 73, 355"
+Converted["_Value13"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value13"].TextSize = 14
+Converted["_Value13"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value13"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value13"].BorderSizePixel = 0
+Converted["_Value13"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value13"].Visible = false
+Converted["_Value13"].Name = "Value"
+Converted["_Value13"].Parent = Converted["_ZTest31"]
 
 Converted["_Top Tiki outpost"].Font = Enum.Font.SourceSans
 Converted["_Top Tiki outpost"].Text = "Sub Island"
@@ -1462,17 +1584,17 @@ Converted["_Top Tiki outpost"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_Top Tiki outpost"].Name = "Top Tiki outpost"
 Converted["_Top Tiki outpost"].Parent = Converted["_TP"]
 
-Converted["_Value12"].Font = Enum.Font.SourceSans
-Converted["_Value12"].Text = "-16268, 25, 1373"
-Converted["_Value12"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value12"].TextSize = 14
-Converted["_Value12"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_Value12"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value12"].BorderSizePixel = 0
-Converted["_Value12"].Size = UDim2.new(0, 200, 0, 50)
-Converted["_Value12"].Visible = false
-Converted["_Value12"].Name = "Value"
-Converted["_Value12"].Parent = Converted["_Top Tiki outpost"]
+Converted["_Value14"].Font = Enum.Font.SourceSans
+Converted["_Value14"].Text = "-16268, 25, 1373"
+Converted["_Value14"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value14"].TextSize = 14
+Converted["_Value14"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value14"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value14"].BorderSizePixel = 0
+Converted["_Value14"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value14"].Visible = false
+Converted["_Value14"].Name = "Value"
+Converted["_Value14"].Parent = Converted["_Top Tiki outpost"]
 
 Converted["_Chris"].Font = Enum.Font.SourceSans
 Converted["_Chris"].Text = "Chrismas Event"
@@ -1488,17 +1610,17 @@ Converted["_Chris"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_Chris"].Name = "Chris"
 Converted["_Chris"].Parent = Converted["_TP"]
 
-Converted["_Value13"].Font = Enum.Font.SourceSans
-Converted["_Value13"].Text = "-1091, 64, -14521"
-Converted["_Value13"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value13"].TextSize = 14
-Converted["_Value13"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-Converted["_Value13"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_Value13"].BorderSizePixel = 0
-Converted["_Value13"].Size = UDim2.new(0, 200, 0, 50)
-Converted["_Value13"].Visible = false
-Converted["_Value13"].Name = "Value"
-Converted["_Value13"].Parent = Converted["_Chris"]
+Converted["_Value15"].Font = Enum.Font.SourceSans
+Converted["_Value15"].Text = "-1091, 64, -14521"
+Converted["_Value15"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value15"].TextSize = 14
+Converted["_Value15"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value15"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value15"].BorderSizePixel = 0
+Converted["_Value15"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value15"].Visible = false
+Converted["_Value15"].Name = "Value"
+Converted["_Value15"].Parent = Converted["_Chris"]
 
 Converted["_Hydra"].Font = Enum.Font.SourceSans
 Converted["_Hydra"].Text = "Hydra"
@@ -1514,24 +1636,36 @@ Converted["_Hydra"].Size = UDim2.new(1, 0, 0.0500000007, 0)
 Converted["_Hydra"].Name = "Hydra"
 Converted["_Hydra"].Parent = Converted["_TP"]
 
-Converted["_TextButton6"].Font = Enum.Font.SourceSans
-Converted["_TextButton6"].Text = ""
-Converted["_TextButton6"].TextColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_TextButton6"].TextSize = 14
-Converted["_TextButton6"].BackgroundColor3 = Color3.fromRGB(255, 0, 0)
-Converted["_TextButton6"].BackgroundTransparency = 0.6000000238418579
-Converted["_TextButton6"].BorderColor3 = Color3.fromRGB(0, 0, 0)
-Converted["_TextButton6"].BorderSizePixel = 0
-Converted["_TextButton6"].Position = UDim2.new(0.100321211, 0, 0.122014239, 0)
-Converted["_TextButton6"].Size = UDim2.new(0.0366032198, 0, 0.0651890486, 0)
-Converted["_TextButton6"].Parent = Converted["_BloxFruitTest"]
+Converted["_Value16"].Font = Enum.Font.SourceSans
+Converted["_Value16"].Text = "5663, 1013, -336"
+Converted["_Value16"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value16"].TextSize = 14
+Converted["_Value16"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Value16"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Value16"].BorderSizePixel = 0
+Converted["_Value16"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_Value16"].Visible = false
+Converted["_Value16"].Name = "Value"
+Converted["_Value16"].Parent = Converted["_Hydra"]
+
+Converted["_TextButton13"].Font = Enum.Font.SourceSans
+Converted["_TextButton13"].Text = ""
+Converted["_TextButton13"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton13"].TextSize = 14
+Converted["_TextButton13"].BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+Converted["_TextButton13"].BackgroundTransparency = 0.6000000238418579
+Converted["_TextButton13"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextButton13"].BorderSizePixel = 0
+Converted["_TextButton13"].Position = UDim2.new(0.100321211, 0, 0.122014239, 0)
+Converted["_TextButton13"].Size = UDim2.new(0.0366032198, 0, 0.0651890486, 0)
+Converted["_TextButton13"].Parent = Converted["_ScreenGui"]
 
 Converted["_Main2"].BackgroundColor3 = Color3.fromRGB(30.00000011175871, 30.00000011175871, 30.00000011175871)
 Converted["_Main2"].BackgroundTransparency = 1
 Converted["_Main2"].Position = UDim2.new(0.00999999978, 0, 0.300000012, 0)
 Converted["_Main2"].Size = UDim2.new(0.192673996, 0, 0.15625, 0)
 Converted["_Main2"].Name = "Main"
-Converted["_Main2"].Parent = Converted["_BloxFruitTest"]
+Converted["_Main2"].Parent = Converted["_ScreenGui"]
 
 Converted["_MainCorner"].Name = "MainCorner"
 Converted["_MainCorner"].Parent = Converted["_Main2"]
@@ -1543,7 +1677,11 @@ Converted["_Profile"].Size = UDim2.new(0.228136882, 0, 0.5, 0)
 Converted["_Profile"].Name = "Profile"
 Converted["_Profile"].Parent = Converted["_Main2"]
 
+Converted["_ProfileCorner"].BottomLeftRadius = UDim.new(0, 100)
+Converted["_ProfileCorner"].BottomRightRadius = UDim.new(0, 100)
 Converted["_ProfileCorner"].CornerRadius = UDim.new(0, 100)
+Converted["_ProfileCorner"].TopLeftRadius = UDim.new(0, 100)
+Converted["_ProfileCorner"].TopRightRadius = UDim.new(0, 100)
 Converted["_ProfileCorner"].Name = "ProfileCorner"
 Converted["_ProfileCorner"].Parent = Converted["_Profile"]
 
@@ -1599,7 +1737,11 @@ Converted["_ImageProfile"].Size = UDim2.new(0.966666639, 0, 0.966666639, 0)
 Converted["_ImageProfile"].Name = "ImageProfile"
 Converted["_ImageProfile"].Parent = Converted["_Profile"]
 
+Converted["_ImageProfileCorner"].BottomLeftRadius = UDim.new(0, 100)
+Converted["_ImageProfileCorner"].BottomRightRadius = UDim.new(0, 100)
 Converted["_ImageProfileCorner"].CornerRadius = UDim.new(0, 100)
+Converted["_ImageProfileCorner"].TopLeftRadius = UDim.new(0, 100)
+Converted["_ImageProfileCorner"].TopRightRadius = UDim.new(0, 100)
 Converted["_ImageProfileCorner"].Name = "ImageProfileCorner"
 Converted["_ImageProfileCorner"].Parent = Converted["_ImageProfile"]
 
@@ -1610,270 +1752,44 @@ local fake_module_scripts = {}
 
 -- Fake Local Scripts:
 
-local function ISYR_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.LocalScript
-	local script = Instance.new("LocalScript")
-	script.Name = "LocalScript"
-	script.Parent = Converted["_Frame"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function PTPQ_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Main.Fly.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_Fly"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
-	local function CloseUI()
-		script.Parent.Main.Visible = false
-		script.Parent.TP.Visible = false
-		script.Parent.TpPlr.Visible = false
-		script.Parent.PvP.Visible = false
-		script.Parent.Setting.Visible = false
-		script.Parent.NPC.Visible = false
-	end
-
-	script.Parent.MainButton.Main.MouseButton1Click:Connect(function()
-		CloseUI()
-		script.Parent.Main.Visible = true
-	end)
-
-	script.Parent.MainButton.Tp.MouseButton1Click:Connect(function()
-		CloseUI()
-		script.Parent.TP.Visible = true
-	end)
-
-	script.Parent.MainButton.TpPlr.MouseButton1Click:Connect(function()
-		CloseUI()
-		script.Parent.TpPlr.Visible = true
-	end)
-
-	script.Parent.MainButton.PvP.MouseButton1Click:Connect(function()
-		CloseUI()
-		script.Parent.PvP.Visible = true
-	end)
-
-	script.Parent.MainButton.Set.MouseButton1Down:Connect(function()
-		CloseUI()
-		script.Parent.Setting.Visible = true
-	end)
-
-	script.Parent.MainButton.NPC.MouseButton1Down:Connect(function()
-		CloseUI()
-		script.Parent.NPC.Visible = true
-	end)
-end
-local function MVZVU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.Main.B.ToggleNoclipButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleNoclipButton"
-	script.Parent = Converted["_B"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local Players = game:GetService("Players")
-	local LocalPlayer = Players.LocalPlayer
-
-	local noclipEnabled = false
-	local running = false
-
-	local function setNoclip(enabled)
-		local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
-		if not character then
-			warn("ToggleNoclipButton: Character is nil, cannot set noclip.")
-			return
-		end
-		for _, part in character:GetDescendants() do
-			if part and part:IsA("BasePart") then
-				local success, err = pcall(function()
-					part.CanCollide = not enabled
-				end)
-				if not success then
-					warn("ToggleNoclipButton: Failed to set CanCollide on part:", part, err)
-				end
-			end
-		end
-	end
-
-	local function noclipLoop()
-		running = true
-		while noclipEnabled do
-			local success, err = pcall(function()
-				setNoclip(true)
-			end)
-			if not success then
-				warn("ToggleNoclipButton: Error in noclipLoop:", err)
-			end
-			game["Run Service"].RenderStepped:Wait()
-		end
-		local success, err = pcall(function()
-			setNoclip(false)
-		end)
-		if not success then
-			warn("ToggleNoclipButton: Error resetting noclip:", err)
-		end
-		running = false
-	end
-
-	button.MouseButton1Click:Connect(function()
-		noclipEnabled = not noclipEnabled
-		if noclipEnabled and not running then
-			button.Text = "Noclip: ON"
-			task.spawn(noclipLoop)
-		else
-			button.Text = "Noclip: OFF"
-		end
-	end)
-
-	LocalPlayer.CharacterAdded:Connect(function(char)
-		task.wait(0.1)
-		if noclipEnabled and not running then
-			task.spawn(noclipLoop)
-		elseif not noclipEnabled then
-			local success, err = pcall(function()
-				setNoclip(false)
-			end)
-			if not success then
-				warn("ToggleNoclipButton: Error resetting noclip on CharacterAdded:", err)
-			end
-		end
-	end)
-
-	-- Set initial button text
-	if noclipEnabled then
-		button.Text = "Noclip: ON"
-	else
-		button.Text = "Noclip: OFF"
-	end
-
-
-end
-local function ESJIYJ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.Main.A.ToggleSpeedButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleSpeedButton"
-	script.Parent = Converted["_A"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	task.wait(1)
-	local button = script.Parent
-	if not button then
-		warn("ToggleSpeedButton: script.Parent is nil, aborting script.")
-		return
-	end
-
-	local Players = game:GetService("Players")
-	local LocalPlayer = Players.LocalPlayer
-	if not LocalPlayer then
-		warn("ToggleSpeedButton: LocalPlayer is nil, aborting script.")
-		return
-	end
-
-	local speedEnabled = false
-	local running = false
-	local SPEED_ON = 365
-	local SPEED_OFF = 365
-
-	local function setSpeed(speed)
-		local character = LocalPlayer.Character
-		local humanoid = character:FindFirstChildOfClass("Humanoid")
-		if humanoid then
-			humanoid.WalkSpeed = speed
-		end
-	end
-
-	local function speedLoop()
-		running = true
-		print("ToggleSpeedButton: Speed loop started.")
-		while speedEnabled do
-			setSpeed(SPEED_ON)
-			game:GetService("RunService").RenderStepped:Wait()
-		end
-		setSpeed(SPEED_OFF)
-		running = false
-		print("ToggleSpeedButton: Speed loop ended.")
-	end
-
-	button.MouseButton1Click:Connect(function()
-		speedEnabled = not speedEnabled
-		print("ToggleSpeedButton: speedEnabled toggled to", speedEnabled)
-		if speedEnabled and not running then
-			button.Text = "Speed: ON"
-			speedLoop()
-		else
-			button.Text = "Speed: OFF"
-			setSpeed(SPEED_OFF)
-		end
-	end)
-
-	LocalPlayer.CharacterAdded:Connect(function(char)
-		task.wait(0.1)
-		print("ToggleSpeedButton: CharacterAdded event fired.")
-		if speedEnabled then
-			setSpeed(SPEED_ON)
-		else
-			setSpeed(SPEED_OFF)
-		end
-	end)
-
-	-- Set initial button text
-	if speedEnabled then
-		button.Text = "Speed: ON"
-	else
-		button.Text = "Speed: OFF"
-	end
-	print("ToggleSpeedButton: Script initialized.")
-
-
-end
-local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.Main.Fly.ToggleFlyButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleFlyButton"
-	script.Parent = Converted["_Fly"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
+	
 	local button = script.Parent
 	local Players = game:GetService("Players")
 	local UserInputService = game:GetService("UserInputService")
 	local LocalPlayer = Players.LocalPlayer
-
+	
 	local tpFrame = script.Parent
-
+	
 	local FLY_SPEED = 365
 	local NORMAL_WALK_SPEED = 32
 	local VERTICAL_SPEED = 365
-
+	
 	tpFrame.Parent.Parent.Setting.AFrame.TextBox.Changed:Connect(function()
 		FLY_SPEED = tonumber(tpFrame.Parent.Parent.Setting.AFrame.TextBox.Text) or 10
 		VERTICAL_SPEED = FLY_SPEED
 	end)
-
+	
 	local flyingEnabled = false
 	local flyLoopRunning = false
 	local upPressed = false
 	local downPressed = false
-
+	
 	local flyUpButton
 	local flyDownButton
-
+	
 	local function setNormalMovement()
 		local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
 		local humanoid = character:FindFirstChildOfClass("Humanoid")
@@ -1881,7 +1797,7 @@ local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 			humanoid.WalkSpeed = NORMAL_WALK_SPEED
 		end
 	end
-
+	
 	local function flyLoop()
 		flyLoopRunning = true
 		local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
@@ -1889,7 +1805,7 @@ local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 		if humanoid then
 			humanoid.WalkSpeed = 0
 		end
-
+	
 		while flyingEnabled and flyLoopRunning do
 			local rootPart = character:FindFirstChild("HumanoidRootPart")
 			if rootPart and humanoid then
@@ -1914,7 +1830,7 @@ local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 			end
 		end
 	end
-
+	
 	-- Input listeners for vertical movement (keyboard)
 	UserInputService.InputBegan:Connect(function(input, processed)
 		if processed then return end
@@ -1925,7 +1841,7 @@ local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 			downPressed = true
 		end
 	end)
-
+	
 	UserInputService.InputEnded:Connect(function(input, processed)
 		if processed then return end
 		if input.KeyCode == Enum.KeyCode.Space then
@@ -1934,7 +1850,7 @@ local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 			downPressed = false
 		end
 	end)
-
+	
 	-- Mobile support: Add fly up/down buttons if on mobile
 	spawn(
 		function()
@@ -1944,14 +1860,14 @@ local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 						upPressed = true
 					end
 				end)
-
+	
 				script.Parent.Parent.Parent.Parent.Parent.TouchGui.TouchControlFrame.JumpButton.MouseButton1Up:Connect(function()
 					upPressed = false
 				end)
 			end
 		end
 	)
-
+	
 	button.MouseButton1Click:Connect(function()
 		flyingEnabled = not flyingEnabled
 		if flyingEnabled then
@@ -1967,7 +1883,7 @@ local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 			if flyDownButton then flyDownButton.Visible = false end
 		end
 	end)
-
+	
 	-- Ensure normal movement on respawn
 	LocalPlayer.CharacterAdded:Connect(function()
 		if not flyingEnabled then
@@ -1977,48 +1893,48 @@ local function OGDHU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 			if flyDownButton then flyDownButton.Visible = false end
 		end
 	end)
-
+	
 	-- Set initial button text
 	button.Text = "Fly: OFF"
 	if flyUpButton then flyUpButton.Visible = false end
 	if flyDownButton then flyDownButton.Visible = false end
-
-
+	
+	
 end
-local function JMBD_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.NPC.TPTweeningHandle
-	local script = Instance.new("LocalScript")
-	script.Name = "TPTweeningHandle"
-	script.Parent = Converted["_NPC1"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function HTKJ_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.NPC.TweenHandle
+    local script = Instance.new("LocalScript")
+    script.Name = "TweenHandle"
+    script.Parent = Converted["_NPC1"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
 	local tpFrame = script.Parent
-
+	
 	local Players = game:GetService("Players")
 	local LocalPlayer = Players.LocalPlayer
-
+	
 	local INITIAL_MOVE_SPEED = 365 -- studs per second
 	local BOOSTED_MOVE_SPEED = INITIAL_MOVE_SPEED * 1.5 -- studs per second
 	local BOOST_DISTANCE = 400 -- studs
-
+	
 	tpFrame.Parent.Setting.AFrame.TextBox.Changed:Connect(function()
 		INITIAL_MOVE_SPEED = tonumber(tpFrame.Parent.Setting.AFrame.TextBox.Text) or 10
 		BOOSTED_MOVE_SPEED = INITIAL_MOVE_SPEED * 1.5 
 	end)
-
+	
 	tpFrame.Parent.Setting.BFrame.TextBox.Changed:Connect(function()
 		BOOST_DISTANCE = tonumber(tpFrame.Parent.Setting.BFrame.TextBox.Text) or 0
 	end)
-
+	
 	local currentTweenCoroutine = nil
 	local tweenCancelFlag = false
-
+	
 	-- Function to stop current tween
 	local function StopTween()
 		tweenCancelFlag = true
@@ -2027,43 +1943,43 @@ local function JMBD_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame
 			currentTweenCoroutine = nil
 		end
 	end
-
+	
 	-- Function to smoothly move character to target position, with speed boost when close
 	local function moveCharacterTo(character, targetPosition)
 		StopTween() -- Cancel any previous tween
 		tweenCancelFlag = false
-
+	
 		local function tweenFunc()
 			local rootPart = character:FindFirstChild("HumanoidRootPart")
 			if not rootPart then return end
-
+	
 			local startPos = rootPart.Position
-
+	
 			local currentSpeed = INITIAL_MOVE_SPEED
-
+	
 			while true do
 				if tweenCancelFlag then break end
 				if not character.Parent then break end
 				local rootPart = character:FindFirstChild("HumanoidRootPart")
 				if not rootPart then break end
-
+	
 				local currentPos = rootPart.Position
 				local distanceToTarget = (targetPosition - currentPos).Magnitude
-
+	
 				-- Check for speed boost
 				if distanceToTarget < BOOST_DISTANCE then
 					currentSpeed = BOOSTED_MOVE_SPEED
 				else
 					currentSpeed = INITIAL_MOVE_SPEED
 				end
-
+	
 				-- If close enough, snap to target and break
 				local dt = task.wait()
 				if distanceToTarget < currentSpeed * dt then
 					character:PivotTo(CFrame.new(targetPosition))
 					break
 				end
-
+	
 				-- Move towards target
 				local step = currentSpeed * dt
 				local moveVec = (targetPosition - currentPos).Unit * step
@@ -2072,11 +1988,11 @@ local function JMBD_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame
 			end
 			currentTweenCoroutine = nil
 		end
-
+	
 		currentTweenCoroutine = coroutine.create(tweenFunc)
 		coroutine.resume(currentTweenCoroutine)
 	end
-
+	
 	-- Listen for Event fired from TpPlr buttons
 	local TPEvent = tpFrame.Event
 	TPEvent.Event:Connect(function(targetPosition)
@@ -2090,34 +2006,34 @@ local function JMBD_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame
 			end
 		end
 	end)
-
+	
 	local function TextLabelToVector3(textLabel)
 		if not textLabel or not textLabel.Text then
 			warn("Invalid TextLabel")
 			return Vector3.new()
 		end
-
+	
 		-- Split the text by commas
 		local parts = string.split(textLabel.Text, ",")
 		if #parts < 3 then
 			warn("Text must be in format: X, Y, Z")
 			return Vector3.new()
 		end
-
+	
 		-- Convert parts to numbers
 		local x = tonumber(parts[1])
 		local y = tonumber(parts[2])
 		local z = tonumber(parts[3])
-
+	
 		if not (x and y and z) then
 			warn("Text must contain valid numbers")
 			return Vector3.new()
 		end
-
+	
 		return Vector3.new(x, y, z)
 	end
-
-
+	
+	
 	-- Connect all TPTweening buttons
 	for _, child in tpFrame:GetChildren() do
 		if child:IsA("TextButton") then
@@ -2132,7 +2048,7 @@ local function JMBD_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame
 			end
 		end
 	end
-
+	
 	-- Connect StopTween button
 	local stopButton = tpFrame.A
 	if stopButton and stopButton:IsA("TextButton") then
@@ -2140,94 +2056,20 @@ local function JMBD_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame
 			StopTween()
 		end)
 	end
-
-
 end
-local function PAFKX_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.NPC.God.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_God"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function MTLM_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.TpPlr.Frame.SelectPlayer.PlayerSelectDropdown
+    local script = Instance.new("LocalScript")
+    script.Name = "PlayerSelectDropdown"
+    script.Parent = Converted["_SelectPlayer"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
-	local button = script.Parent
-	local targetPosition = Vector3.new(-12466, 376, -7542)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
-	end)
-
-
-end
-local function ILUBWTN_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.NPC.Elec.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_Elec"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(-12466, 376, -7542)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
-	end)
-
-
-end
-local function EDVQG_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.NPC.Dragon.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_Dragon"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(5663, 1013, -336)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
-	end)
-
-
-end
-local function TJDTC_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.Frame.SelectPlayer.PlayerSelectDropdown
 	local script = Instance.new("LocalScript")
 	script.Name = "PlayerSelectDropdown"
 	script.Parent = Converted["_SelectPlayer"]
@@ -2239,21 +2081,21 @@ local function TJDTC_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 		end
 		return req(obj)
 	end
-
+	
 	local Players = game:GetService("Players")
 	local LocalPlayer = Players.LocalPlayer
 	local selectButton = script.Parent
 	local parentFrame = selectButton.Parent
-
+	
 	local SCROLL_NAME = "PlayerDropdownScroll"
-
+	
 	local function removeScroll()
 		local old = parentFrame:FindFirstChild(SCROLL_NAME)
 		if old then
 			old:Destroy()
 		end
 	end
-
+	
 	local function createPlayerDropdown()
 		removeScroll()
 		local scroll = Instance.new("ScrollingFrame")
@@ -2267,7 +2109,7 @@ local function TJDTC_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 		scroll.BackgroundTransparency = 0.7
 		scroll.Parent = parentFrame
 		scroll.ZIndex = 999
-
+	
 		local players = Players:GetPlayers()
 		local y = 0
 		local buttonHeight = 30
@@ -2283,7 +2125,7 @@ local function TJDTC_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 				plrBtn.Text = player.Name
 				plrBtn.BackgroundTransparency = 0.7
 				plrBtn.Parent = scroll
-
+	
 				plrBtn.MouseButton1Click:Connect(function()
 					selectButton.Text = player.Name
 					removeScroll()
@@ -2293,7 +2135,7 @@ local function TJDTC_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 		end
 		scroll.CanvasSize = UDim2.new(0, 0, 0, y)
 	end
-
+	
 	selectButton.MouseButton1Click:Connect(function()
 		local existing = parentFrame:FindFirstChild(SCROLL_NAME)
 		if existing then
@@ -2302,46 +2144,44 @@ local function TJDTC_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fram
 			createPlayerDropdown()
 		end
 	end)
-
-
 end
-local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.Frame.Tween.TweenToPlayerButton
-	local script = Instance.new("LocalScript")
-	script.Name = "TweenToPlayerButton"
-	script.Parent = Converted["_Tween"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function QVITUV_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.TpPlr.Frame.Tween.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_Tween"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
 	local Players = game:GetService("Players")
 	local LocalPlayer = Players.LocalPlayer
 	local button = script.Parent
 	local parentFrame = button.Parent
-
+	
 	local SELECT_BUTTON_NAME = "SelectPlayer"
 	local FOLLOW_DISTANCE_DEFAULT = 30
-
+	
 	local INITIAL_MOVE_SPEED = 365 -- studs per second
 	local BOOSTED_MOVE_SPEED = INITIAL_MOVE_SPEED * 1.5 -- studs per second
 	local BOOST_DISTANCE = 400 -- studs
-
+	
 	parentFrame.Parent.Parent.Setting.AFrame.TextBox.Changed:Connect(function()
 		INITIAL_MOVE_SPEED = tonumber(parentFrame.Parent.Parent.Setting.AFrame.TextBox.Text) or 10
 		BOOSTED_MOVE_SPEED = INITIAL_MOVE_SPEED * 1.5 
 	end)
-
+	
 	parentFrame.Parent.Parent.Setting.BFrame.TextBox.Changed:Connect(function()
 		BOOST_DISTANCE = tonumber(parentFrame.Parent.Parent.Setting.BFrame.TextBox.Text) or 0
 	end)
-
+	
 	local currentTweenCoroutine = nil
 	local tweenCancelFlag = false
-
+	
 	-- Reference to the TextBox for follow distance
 	local textBox = nil
 	do
@@ -2354,17 +2194,17 @@ local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			end
 		end
 	end
-
+	
 	-- Reference to SafeMode button
 	local safeModeButton = script.Parent.Parent.Parent.SafeMode
-
-
+	
+	
 	local function isSafeModeOn()
 		if not safeModeButton then return false end
 		-- Assume ON if button.Text contains "ON" (or use a custom property if available)
 		return tostring(safeModeButton.Text):find("ON") ~= nil
 	end
-
+	
 	local function getTargetPlayer()
 		local selectBtn = parentFrame:FindFirstChild(SELECT_BUTTON_NAME)
 		if not selectBtn then return nil end
@@ -2377,19 +2217,19 @@ local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 		end
 		return nil
 	end
-
+	
 	local function getRootPart(character)
 		if not character then return nil end
 		return character:FindFirstChild("HumanoidRootPart")
 	end
-
+	
 	local function StopTween()
 		tweenCancelFlag = true
 		if currentTweenCoroutine then
 			currentTweenCoroutine = nil
 		end
 	end
-
+	
 	local function getFollowDistance()
 		if textBox and textBox.Text then
 			local num = tonumber(textBox.Text)
@@ -2399,13 +2239,13 @@ local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 		end
 		return FOLLOW_DISTANCE_DEFAULT
 	end
-
+	
 	local function getBehindPosition(targetRoot, followDistance)
 		-- Get position behind the target's root part, using LookVector
 		local behindOffset = -targetRoot.CFrame.LookVector * followDistance
 		return targetRoot.Position + behindOffset
 	end
-
+	
 	local function getLocalPlayerHealthPercent()
 		local character = LocalPlayer.Character
 		if not character then return 100 end
@@ -2413,38 +2253,38 @@ local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 		if not humanoid or humanoid.MaxHealth == 0 then return 100 end
 		return (humanoid.Health / humanoid.MaxHealth) * 100
 	end
-
+	
 	local function followPlayerCoroutine(targetPlayer)
 		local localChar = LocalPlayer.Character
 		if not localChar then return end
 		local localRoot = getRootPart(localChar)
 		if not localRoot then return end
-
+	
 		local currentSpeed = INITIAL_MOVE_SPEED
-
+	
 		while true do
 			if tweenCancelFlag then break end
 			if not targetPlayer or not targetPlayer.Character or not targetPlayer.Character.Parent then break end
 			local targetRoot = getRootPart(targetPlayer.Character)
 			local localRoot = getRootPart(LocalPlayer.Character)
 			if not targetRoot or not localRoot then break end
-
+	
 			-- Always get the latest follow distance from the TextBox
 			local followDistance = getFollowDistance()
-
+	
 			-- Calculate position behind target
 			local goalPos = getBehindPosition(targetRoot, followDistance)
 			local localPos = localRoot.Position
 			local direction = (goalPos - localPos)
 			local distanceToGoal = direction.Magnitude
-
+	
 			-- Speed boost logic
 			if distanceToGoal < BOOST_DISTANCE then
 				currentSpeed = BOOSTED_MOVE_SPEED
 			else
 				currentSpeed = INITIAL_MOVE_SPEED
 			end
-
+	
 			local dt = task.wait()
 			local moveDist = math.min(currentSpeed * dt, distanceToGoal)
 			if moveDist <= 0 then
@@ -2452,7 +2292,7 @@ local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 				task.wait()
 				continue
 			end
-
+	
 			-- SafeMode logic: move away if HP < 40%
 			local safeModeActive = isSafeModeOn()
 			local hpPercent = getLocalPlayerHealthPercent()
@@ -2477,7 +2317,7 @@ local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 		end
 		currentTweenCoroutine = nil
 	end
-
+	
 	button.MouseButton1Click:Connect(function()
 		if currentTweenCoroutine then
 			StopTween()
@@ -2497,13 +2337,13 @@ local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 		end)
 		coroutine.resume(currentTweenCoroutine)
 	end)
-
+	
 	-- Stop tween on respawn
 	LocalPlayer.CharacterAdded:Connect(function()
 		StopTween()
 		button.Text = "Tween"
 	end)
-
+	
 	-- Optionally, update button text or provide feedback when TextBox changes
 	if textBox then
 		textBox:GetPropertyChangedSignal("Text"):Connect(function()
@@ -2512,26 +2352,27 @@ local function HNYEPPZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			end
 		end)
 	end
-
-
+	
+	
+	
 end
-local function MHVUWN_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.SafeMode.ToggleSafeModeButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleSafeModeButton"
-	script.Parent = Converted["_SafeMode"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function FFOEIA_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.TpPlr.SafeMode.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_SafeMode"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
 	local button = script.Parent
-
-	local safeModeOn = true
-
+	
+	local safeModeOn = false
+	
 	local function updateButton()
 		if safeModeOn then
 			button.Text = "SafeMode: ON"
@@ -2541,37 +2382,36 @@ local function MHVUWN_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 			button.BackgroundColor3 = Color3.new(1, 0, 0)
 		end
 	end
-
+	
 	button.MouseButton1Click:Connect(function()
 		safeModeOn = not safeModeOn
 		updateButton()
 	end)
-
+	
 	-- Initialize button state on script start
 	updateButton()
-
-
+	
 end
-local function DJOUKRZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.Frame3.NearestPlayerGuiUpdater
-	local script = Instance.new("LocalScript")
-	script.Name = "NearestPlayerGuiUpdater"
-	script.Parent = Converted["_Frame3"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function PGFNG_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.TpPlr.Frame3.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
 	local Players = game:GetService("Players")
 	local LocalPlayer = Players.LocalPlayer
-
+	
 	local frame = script.Parent
 	local imageLabel = frame:FindFirstChild("ImageLabel")
 	local textButton = frame:FindFirstChild("TextButton")
-
+	
 	-- Find SelectPlayer TextButton in the hierarchy
 	local selectPlayerButton = nil
 	do
@@ -2583,14 +2423,14 @@ local function DJOUKRZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			end
 		end
 	end
-
+	
 	local function getNearestPlayer()
 		local myCharacter = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
 		local myPivot = myCharacter:GetPivot().Position
-
+	
 		local nearestPlayer = nil
 		local nearestDistance = math.huge
-
+	
 		for i, player in Players:GetPlayers() do
 			if player ~= LocalPlayer and player.Character then
 				local pivot = player.Character:GetPivot().Position
@@ -2601,10 +2441,10 @@ local function DJOUKRZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 				end
 			end
 		end
-
+	
 		return nearestPlayer
 	end
-
+	
 	local function updateGui()
 		local nearestPlayer = getNearestPlayer()
 		if nearestPlayer then
@@ -2627,7 +2467,7 @@ local function DJOUKRZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			end
 		end
 	end
-
+	
 	-- Set SelectPlayer.Text to nearest player's name when TextButton is clicked
 	if textButton and selectPlayerButton then
 		textButton.MouseButton1Click:Connect(function()
@@ -2639,127 +2479,532 @@ local function DJOUKRZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			end
 		end)
 	end
-
+	
 	-- Update on startup and every 1 second
 	updateGui()
 	while true do
 		task.wait(0.2)
 		updateGui()
 	end
-
-
 end
-local function WQAC_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.Frame4.TextButton.LocalScript
-	local script = Instance.new("LocalScript")
-	script.Name = "LocalScript"
-	script.Parent = Converted["_TextButton1"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function QKSA_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.TpPlr.Frame3.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_Frame3"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
-	script.Parent.MouseButton1Down:Connect(function()
-		script.Parent.Parent.Parent.Frame2.TextBox.Text = script.Parent.Text
+	local Players = game:GetService("Players")
+	local LocalPlayer = Players.LocalPlayer
+	
+	local frame = script.Parent
+	local imageLabel = frame:FindFirstChild("ImageLabel")
+	local textButton = frame:FindFirstChild("TextButton")
+	
+	-- Find SelectPlayer TextButton in the hierarchy
+	local selectPlayerButton = nil
+	do
+		local parentFrame = frame.Parent -- TpPlr
+		if parentFrame then
+			local frame1 = parentFrame:FindFirstChild("Frame")
+			if frame1 then
+				selectPlayerButton = frame1:FindFirstChild("SelectPlayer")
+			end
+		end
+	end
+	
+	local function getNearestPlayer()
+		local myCharacter = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+		local myPivot = myCharacter:GetPivot().Position
+	
+		local nearestPlayer = nil
+		local nearestDistance = math.huge
+	
+		for i, player in Players:GetPlayers() do
+			if player ~= LocalPlayer and player.Character then
+				local pivot = player.Character:GetPivot().Position
+				local distance = (pivot - myPivot).Magnitude
+				if distance < nearestDistance then
+					nearestDistance = distance
+					nearestPlayer = player
+				end
+			end
+		end
+	
+		return nearestPlayer
+	end
+	
+	local function updateGui()
+		local nearestPlayer = getNearestPlayer()
+		if nearestPlayer then
+			local userId = nearestPlayer.UserId
+			local thumbType = Enum.ThumbnailType.HeadShot
+			local thumbSize = Enum.ThumbnailSize.Size420x420
+			local content, isReady = Players:GetUserThumbnailAsync(userId, thumbType, thumbSize)
+			if imageLabel then
+				imageLabel.Image = content
+			end
+			if textButton then
+				textButton.Text = nearestPlayer.Name
+			end
+		else
+			if imageLabel then
+				imageLabel.Image = ""
+			end
+			if textButton then
+				textButton.Text = "No player nearby"
+			end
+		end
+	end
+	
+	-- Set SelectPlayer.Text to nearest player's name when TextButton is clicked
+	if textButton and selectPlayerButton then
+		textButton.MouseButton1Click:Connect(function()
+			local nearestPlayer = getNearestPlayer()
+			if nearestPlayer then
+				selectPlayerButton.Text = nearestPlayer.Name
+			else
+				selectPlayerButton.Text = "No player nearby"
+			end
+		end)
+	end
+	
+	-- Update on startup and every 1 second
+	updateGui()
+	while true do
+		task.wait(0.2)
+		updateGui()
+	end
+end
+local function JTADL_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.TpPlr.Frame4.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_Frame4"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	for _, v in pairs(script.Parent:GetChildren()) do
+		if v:IsA("TextButton") then
+			v.MouseButton1Down:Connect(function()
+				script.Parent.Parent.Parent.Frame2.TextBox.Text = v.Text
+			end)
+		end
+	end
+end
+local function KYXONVW_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.PvP.C.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_C"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	local button = script.Parent
+	
+	local safeModeOn = true
+	
+	local function updateButton()
+		if safeModeOn then
+			button.Text = "Aimbot Nearest: ON"
+		else
+			button.Text = "Aimbot Nearest: OFF"
+		end
+	end
+	
+	button.MouseButton1Click:Connect(function()
+		safeModeOn = not safeModeOn
+		updateButton()
 	end)
+	
+	-- Initialize button state on script start
+	updateButton()
+	
 end
-local function SZFFD_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.Frame4.TextButton.LocalScript
-	local script = Instance.new("LocalScript")
-	script.Name = "LocalScript"
-	script.Parent = Converted["_TextButton2"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function SBTOLM_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.PvP.G.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_G"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
-	script.Parent.MouseButton1Down:Connect(function()
-		script.Parent.Parent.Parent.Frame2.TextBox.Text = script.Parent.Text
-	end)
-end
-local function COIXWZ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.Frame4.TextButton.LocalScript
-	local script = Instance.new("LocalScript")
-	script.Name = "LocalScript"
-	script.Parent = Converted["_TextButton3"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
+	
+	local button = script.Parent
+	local Players = game:GetService("Players")
+	local LocalPlayer = Players.LocalPlayer
+	
+	-- Store created BillboardGuis and update connections for cleanup
+	local billboardGuis = {}
+	local updateConnections = {}
+	local teamConnections = {}
+	local namesVisible = false
+	
+	-- Helper to get distance between LocalPlayer and another player's HumanoidRootPart
+	local function getDistanceToPlayer(targetPlayer)
+		if not LocalPlayer.Character then return nil end
+		local myHRP = LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+		if not myHRP then return nil end
+		local targetChar = targetPlayer.Character
+		if not targetChar then return nil end
+		local targetHRP = targetChar:FindFirstChild("HumanoidRootPart")
+		if not targetHRP then return nil end
+		return (myHRP.Position - targetHRP.Position).Magnitude
 	end
+	
+	local function getTeamColor(player)
+		if player.Team and player.Team.TeamColor then
+			return player.Team.TeamColor.Color
+		end
+		return Color3.new(1, 1, 1)
+	end
+	
+	local function createBillboardForPlayer(player)
+		if player == LocalPlayer then return end
+		local character = player.Character
+		if not character then return end
+		local hrp = character:FindFirstChild("HumanoidRootPart")
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not hrp or not humanoid then return end
+	
+		-- Remove old BillboardGui if exists
+		if billboardGuis[player] and billboardGuis[player].Parent then
+			billboardGuis[player]:Destroy()
+		end
+	
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "PlayerInfoBillboard"
+		billboard.Adornee = hrp
+		billboard.Size = UDim2.new(0, 160, 0, 40)
+		billboard.StudsOffset = Vector3.new(0, 3, 0)
+		billboard.AlwaysOnTop = true
+		billboard.Parent = hrp
+	
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.new(1, 0, 1, 0)
+		label.BackgroundTransparency = 1
+		label.BackgroundColor3 = Color3.fromRGB(30,30,30)
+		label.TextColor3 = getTeamColor(player)
+		label.TextStrokeTransparency = 0
+		label.Font = Enum.Font.SourceSansBold
+		label.TextScaled = true
+		label.Parent = billboard
+	
+		billboardGuis[player] = billboard
+	
+		-- Update function for HP/MaxHP and distance
+		local function updateLabel()
+			if not billboard.Parent or not label or not humanoid.Parent then return end
+			local hp = math.floor(humanoid.Health)
+			local maxhp = math.floor(humanoid.MaxHealth)
+			local dist = getDistanceToPlayer(player)
+			local distStr = dist and tostring(math.floor(dist)) or "???"
+			label.Text = string.format("%s\nHP: %d/%d | %s studs", player.Name, hp, maxhp, distStr)
+		end
+	
+		-- Connect to Humanoid.Changed for HP updates
+		if updateConnections[player] then
+			updateConnections[player]:Disconnect()
+		end
+		updateConnections[player] = humanoid.Changed:Connect(function(prop)
+			if prop == "Health" or prop == "MaxHealth" then
+				updateLabel()
+			end
+		end)
+	
+		-- Team color update connection
+		if teamConnections[player] then
+			teamConnections[player]:Disconnect()
+		end
+		teamConnections[player] = player:GetPropertyChangedSignal("Team"):Connect(function()
+			label.TextColor3 = getTeamColor(player)
+		end)
+	
+		-- Start a RenderStepped loop for distance updates
+		local running = true
+		local function distanceLoop()
+			while namesVisible and billboard.Parent and running do
+				updateLabel()
+				task.wait(0.4)
+			end
+		end
+		task.spawn(distanceLoop)
+	
+		-- Store a cleanup function for this player
+		billboard.Destroying:Connect(function()
+			running = false
+			if updateConnections[player] then
+				updateConnections[player]:Disconnect()
+				updateConnections[player] = nil
+			end
+			if teamConnections[player] then
+				teamConnections[player]:Disconnect()
+				teamConnections[player] = nil
+			end
+		end)
+	
+		-- Initial update
+		updateLabel()
+	end
+	
+	local function removeAllBillboards()
+		for _, gui in billboardGuis do
+			if gui and gui.Parent then
+				gui:Destroy()
+			end
+		end
+		billboardGuis = {}
+		for _, conn in updateConnections do
+			if conn then
+				conn:Disconnect()
+			end
+		end
+		updateConnections = {}
+		for _, conn in teamConnections do
+			if conn then
+				conn:Disconnect()
+			end
+		end
+		teamConnections = {}
+	end
+	
+	local function showAllOtherPlayerInfo()
+		for _, player in Players:GetPlayers() do
+			createBillboardForPlayer(player)
+		end
+	end
+	
+	-- Listen for new players/respawns to update billboards if visible
+	local function onPlayerAdded(player)
+		if player == LocalPlayer then return end
+		player.CharacterAdded:Connect(function()
+			if namesVisible then
+				-- Delay to ensure HumanoidRootPart/Humanoid exists
+				task.wait(0.2)
+				createBillboardForPlayer(player)
+			end
+		end)
+	end
+	
+	for _, player in Players:GetPlayers() do
+		onPlayerAdded(player)
+	end
+	Players.PlayerAdded:Connect(onPlayerAdded)
+	Players.PlayerRemoving:Connect(function(player)
+		if billboardGuis[player] then
+			billboardGuis[player]:Destroy()
+			billboardGuis[player] = nil
+		end
+		if updateConnections[player] then
+			updateConnections[player]:Disconnect()
+			updateConnections[player] = nil
+		end
+		if teamConnections[player] then
+			teamConnections[player]:Disconnect()
+			teamConnections[player] = nil
+		end
+	end)
+	
+	button.MouseButton1Click:Connect(function()
+		namesVisible = not namesVisible
+		if namesVisible then
+			showAllOtherPlayerInfo()
+			button.Text = "Hide Info"
+		else
+			removeAllBillboards()
+			button.Text = "Show Info"
+		end
+	end)
+	
+	-- Set initial button text
+	button.Text = "Show Info"
+end
+local function SHOBTWL_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.PvP.B1Test.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_B1Test"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
-	script.Parent.MouseButton1Down:Connect(function()
-		script.Parent.Parent.Parent.Frame2.TextBox.Text = script.Parent.Text
-	end)
-end
-local function VQKBKO_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.Frame4.TextButton.LocalScript
-	local script = Instance.new("LocalScript")
-	script.Name = "LocalScript"
-	script.Parent = Converted["_TextButton4"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
+	local button = script.Parent
+	
+	local safeModeOn = false
+	
+	local function updateButton()
+		if safeModeOn then
+			button.Text = "Aimbot Selected: ON"
+		else
+			button.Text = "Aimbot Selected: OFF"
 		end
-		return req(obj)
 	end
+	
+	button.MouseButton1Click:Connect(function()
+		safeModeOn = not safeModeOn
+		updateButton()
+	end)
+	
+	-- Initialize button state on script start
+	updateButton()
+	
+end
+local function NMHS_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.PvP.C1Test.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_C1Test"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
-	script.Parent.MouseButton1Down:Connect(function()
-		script.Parent.Parent.Parent.Frame2.TextBox.Text = script.Parent.Text
-	end)
-end
-local function BNMYVAQ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TpPlr.Frame4.TextButton.LocalScript
-	local script = Instance.new("LocalScript")
-	script.Name = "LocalScript"
-	script.Parent = Converted["_TextButton5"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
+	
+	local button = script.Parent
+	
+	local safeModeOn = false
+	
+	local function updateButton()
+		if safeModeOn then
+			button.Text = "Lock Mobs: ON"
+		else
+			button.Text = "Lock Mobs: OFF"
 		end
-		return req(obj)
 	end
+	
+	button.MouseButton1Click:Connect(function()
+		safeModeOn = not safeModeOn
+		updateButton()
+	end)
+	
+	-- Initialize button state on script start
+	updateButton()
+	
+end
+local function XNDJW_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.PvP.E1.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_E1"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
-	script.Parent.MouseButton1Down:Connect(function()
-		script.Parent.Parent.Parent.Frame2.TextBox.Text = script.Parent.Text
-	end)
-end
-local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.PvP.LocalScript
-	local script = Instance.new("LocalScript")
-	script.Name = "LocalScript"
-	script.Parent = Converted["_PvP1"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
+	local button = script.Parent
+	
+	local safeModeOn = true
+	
+	local function updateButton()
+		if safeModeOn then
+			button.Text = "Show Aimbot Info: ON"
+			script.Parent.Parent.Parent.Parent.Main.Visible = true
+		else
+			button.Text = "Show Aimbot Info: OFF"
+			script.Parent.Parent.Parent.Parent.Main.Visible = false
 		end
-		return req(obj)
 	end
+	
+	button.MouseButton1Click:Connect(function()
+		safeModeOn = not safeModeOn
+		updateButton()
+	end)
+	
+	-- Initialize button state on script start
+	updateButton()
+end
+local function WODTP_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.PvP.D.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_D"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	local button = script.Parent
+	
+	local safeModeOn = false
+	
+	local function updateButton()
+		if safeModeOn then
+			button.Text = "Lock Aimbot: ON"
+		else
+			button.Text = "Lock Aimbot: OFF"
+		end
+	end
+	
+	button.MouseButton1Click:Connect(function()
+		safeModeOn = not safeModeOn
+		updateButton()
+	end)
+	
+	-- Initialize button state on script start
+	updateButton()
+	
+	
+end
+local function BPCA_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.PvP.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_PvP1"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
 	local Playersaimbot = nil
 	local PlayersPosition = nil
 	local mouse = game.Players.LocalPlayer:GetMouse()
 	local localPlayer = game.Players.LocalPlayer
 	local players = game:GetService("Players")
-
+	
 	local Main = script.Parent.Parent.Parent.Main
 	local ImageProfile = Main.Profile.ImageProfile
 	local HealthPlayers = Main.Profile.HealthPlayers
 	local NamePlayers = Main.Profile.NamePlayers
 	local Healthbar = Main.Profile.Healthbar
 	local Healthgreen = Healthbar.Healthgreen
-
+	
 	spawn(function()
 		while wait(1) do
 			if script.Parent.B1Test.Text == "Aimbot Selected: ON" then
@@ -2772,7 +3017,7 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 			end
 		end
 	end)
-
+	
 	local function CheckIfSameTeam(localPlayer, otherPlayer)
 		if not localPlayer or not otherPlayer then
 			return nil
@@ -2783,13 +3028,13 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 			return true
 		end
 	end
-
+	
 	local CheckSameTeam = getfenv().CheckIfSameTeam == false
-
+	
 	local function getNearestPlayer()
 		local nearestPlayer = nil
 		local nearestDistance = math.huge
-
+	
 		for _, player in pairs(players:GetPlayers()) do
 			if player.Character and player ~= localPlayer then
 				if CheckSameTeam == true then if CheckIfSameTeam(localPlayer,player) == false then return end end
@@ -2800,14 +3045,14 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 				end
 			end
 		end
-
+	
 		return nearestPlayer, nearestDistance
 	end
-
+	
 	local function getNearestEnemies()
 		local nearestEnemies = nil
 		local nearestDistance = math.huge
-
+	
 		for _, Enemies in pairs(workspace.Enemies:GetChildren()) do
 			if Enemies then
 				local distance = (localPlayer.Character.HumanoidRootPart.Position - Enemies.HumanoidRootPart.Position).Magnitude
@@ -2817,10 +3062,10 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 				end
 			end
 		end
-
+	
 		return nearestEnemies, nearestDistance
 	end
-
+	
 	spawn(function()
 		pcall(function()
 			while wait(0.2) do
@@ -2844,7 +3089,7 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 			end
 		end)
 	end)
-
+	
 	script.Parent.B0.MouseButton1Down:Connect(function()
 		Playersaimbot = nil
 		PlayersPosition = nil
@@ -2852,7 +3097,7 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 		NamePlayers.Text = "Name | N/A"
 		HealthPlayers.Text = "Health | N/A"
 	end)
-
+	
 	spawn(function()
 		while wait() do
 			for i,v in pairs(game.Players:GetChildren()) do
@@ -2862,8 +3107,8 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 			end
 		end
 	end)
-
-
+	
+	
 	spawn(function()
 		while wait(.2) do
 			spawn(function()
@@ -2899,8 +3144,8 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 			end)
 		end
 	end)
-
-
+	
+	
 	spawn(function()
 		local gg = getrawmetatable(game)
 		local old = gg.__namecall
@@ -2933,489 +3178,30 @@ local function OYYASW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fra
 		end)
 	end)
 end
-local function ATQEOU_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.PvP.AFrame.SelectPlayer.PlayerSelectDropdown
-	local script = Instance.new("LocalScript")
-	script.Name = "PlayerSelectDropdown"
-	script.Parent = Converted["_SelectPlayer1"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local Players = game:GetService("Players")
-	local LocalPlayer = Players.LocalPlayer
-	local selectButton = script.Parent
-	local parentFrame = selectButton.Parent
-
-	local SCROLL_NAME = "PlayerDropdownScroll"
-
-	local function removeScroll()
-		local old = parentFrame:FindFirstChild(SCROLL_NAME)
-		if old then
-			old:Destroy()
-		end
-	end
-
-	local function createPlayerDropdown()
-		removeScroll()
-		local scroll = Instance.new("ScrollingFrame")
-		scroll.Name = SCROLL_NAME
-		scroll.Size = UDim2.new(0, 150, 0, 200)
-		scroll.Position = UDim2.new(0, selectButton.Position.X.Scale, 0, selectButton.Position.Y.Offset + selectButton.Size.Y.Offset + 5)
-		scroll.BackgroundColor3 = Color3.fromRGB(0,0,0)
-		scroll.BorderSizePixel = 0
-		scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-		scroll.ScrollBarThickness = 6
-		scroll.BackgroundTransparency = 0.7
-		scroll.Parent = parentFrame
-		scroll.ZIndex = 999
-
-		local players = Players:GetPlayers()
-		local y = 0
-		local buttonHeight = 30
-		for i, player in players do
-			if player ~= LocalPlayer then
-				local plrBtn = Instance.new("TextButton")
-				plrBtn.Size = UDim2.new(1, -8, 0, buttonHeight)
-				plrBtn.Position = UDim2.new(0, 4, 0, y)
-				plrBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-				plrBtn.TextColor3 = Color3.new(1, 1, 1)
-				plrBtn.Font = Enum.Font.SourceSans
-				plrBtn.TextScaled = true
-				plrBtn.Text = player.Name
-				plrBtn.BackgroundTransparency = 0.7
-				plrBtn.Parent = scroll
-
-				plrBtn.MouseButton1Click:Connect(function()
-					selectButton.Text = player.Name
-					removeScroll()
-				end)
-				y = y + buttonHeight + 4
-			end
-		end
-		scroll.CanvasSize = UDim2.new(0, 0, 0, y)
-	end
-
-	selectButton.MouseButton1Click:Connect(function()
-		local existing = parentFrame:FindFirstChild(SCROLL_NAME)
-		if existing then
-			removeScroll()
-		else
-			createPlayerDropdown()
-		end
-	end)
-
-
-end
-local function IQLY_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.PvP.C.ToggleButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleButton"
-	script.Parent = Converted["_C"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-
-	local safeModeOn = true
-
-	local function updateButton()
-		if safeModeOn then
-			button.Text = "Aimbot Nearest: ON"
-		else
-			button.Text = "Aimbot Nearest: OFF"
-		end
-	end
-
-	button.MouseButton1Click:Connect(function()
-		safeModeOn = not safeModeOn
-		updateButton()
-	end)
-
-	-- Initialize button state on script start
-	updateButton()
-
-
-end
-local function IPDLLK_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.PvP.G.ShowOtherPlayerNamesOnClick
-	local script = Instance.new("LocalScript")
-	script.Name = "ShowOtherPlayerNamesOnClick"
-	script.Parent = Converted["_G"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local Players = game:GetService("Players")
-	local LocalPlayer = Players.LocalPlayer
-
-	-- Store created BillboardGuis and update connections for cleanup
-	local billboardGuis = {}
-	local updateConnections = {}
-	local teamConnections = {}
-	local namesVisible = true
-
-	-- Helper to get distance between LocalPlayer and another player's HumanoidRootPart
-	local function getDistanceToPlayer(targetPlayer)
-		if not LocalPlayer.Character then return nil end
-		local myHRP = LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
-		if not myHRP then return nil end
-		local targetChar = targetPlayer.Character
-		if not targetChar then return nil end
-		local targetHRP = targetChar:FindFirstChild("HumanoidRootPart")
-		if not targetHRP then return nil end
-		return (myHRP.Position - targetHRP.Position).Magnitude
-	end
-
-	local function getTeamColor(player)
-		if player.Team and player.Team.TeamColor then
-			return player.Team.TeamColor.Color
-		end
-		return Color3.new(1, 1, 1)
-	end
-
-	local function createBillboardForPlayer(player)
-		if player == LocalPlayer then return end
-		local character = player.Character
-		if not character then return end
-		local hrp = character:FindFirstChild("HumanoidRootPart")
-		local humanoid = character:FindFirstChildOfClass("Humanoid")
-		if not hrp or not humanoid then return end
-
-		-- Remove old BillboardGui if exists
-		if billboardGuis[player] and billboardGuis[player].Parent then
-			billboardGuis[player]:Destroy()
-		end
-
-		local billboard = Instance.new("BillboardGui")
-		billboard.Name = "PlayerInfoBillboard"
-		billboard.Adornee = hrp
-		billboard.Size = UDim2.new(0, 160, 0, 40)
-		billboard.StudsOffset = Vector3.new(0, 3, 0)
-		billboard.AlwaysOnTop = true
-		billboard.Parent = hrp
-
-		local label = Instance.new("TextLabel")
-		label.Size = UDim2.new(1, 0, 1, 0)
-		label.BackgroundTransparency = 1
-		label.BackgroundColor3 = Color3.fromRGB(30,30,30)
-		label.TextColor3 = getTeamColor(player)
-		label.TextStrokeTransparency = 0
-		label.Font = Enum.Font.SourceSansBold
-		label.TextScaled = true
-		label.Parent = billboard
-
-		billboardGuis[player] = billboard
-
-		-- Update function for HP/MaxHP and distance
-		local function updateLabel()
-			if not billboard.Parent or not label or not humanoid.Parent then return end
-			local hp = math.floor(humanoid.Health)
-			local maxhp = math.floor(humanoid.MaxHealth)
-			local dist = getDistanceToPlayer(player)
-			local distStr = dist and tostring(math.floor(dist)) or "?"
-			label.Text = string.format("%s\nHP: %d/%d | %s studs", player.Name, hp, maxhp, distStr)
-		end
-
-		-- Connect to Humanoid.Changed for HP updates
-		if updateConnections[player] then
-			updateConnections[player]:Disconnect()
-		end
-		updateConnections[player] = humanoid.Changed:Connect(function(prop)
-			if prop == "Health" or prop == "MaxHealth" then
-				updateLabel()
-			end
-		end)
-
-		-- Team color update connection
-		if teamConnections[player] then
-			teamConnections[player]:Disconnect()
-		end
-		teamConnections[player] = player:GetPropertyChangedSignal("Team"):Connect(function()
-			label.TextColor3 = getTeamColor(player)
-		end)
-
-		-- Start a RenderStepped loop for distance updates
-		local running = true
-		local function distanceLoop()
-			while namesVisible and billboard.Parent and running do
-				updateLabel()
-				task.wait(0.4)
-			end
-		end
-		task.spawn(distanceLoop)
-
-		-- Store a cleanup function for this player
-		billboard.Destroying:Connect(function()
-			running = false
-			if updateConnections[player] then
-				updateConnections[player]:Disconnect()
-				updateConnections[player] = nil
-			end
-			if teamConnections[player] then
-				teamConnections[player]:Disconnect()
-				teamConnections[player] = nil
-			end
-		end)
-
-		-- Initial update
-		updateLabel()
-	end
-
-	local function removeAllBillboards()
-		for _, gui in billboardGuis do
-			if gui and gui.Parent then
-				gui:Destroy()
-			end
-		end
-		billboardGuis = {}
-		for _, conn in updateConnections do
-			if conn then
-				conn:Disconnect()
-			end
-		end
-		updateConnections = {}
-		for _, conn in teamConnections do
-			if conn then
-				conn:Disconnect()
-			end
-		end
-		teamConnections = {}
-	end
-
-	local function showAllOtherPlayerInfo()
-		for _, player in Players:GetPlayers() do
-			createBillboardForPlayer(player)
-		end
-	end
-
-	-- Listen for new players/respawns to update billboards if visible
-	local function onPlayerAdded(player)
-		if player == LocalPlayer then return end
-		player.CharacterAdded:Connect(function()
-			if namesVisible then
-				-- Delay to ensure HumanoidRootPart/Humanoid exists
-				task.wait(0.2)
-				createBillboardForPlayer(player)
-			end
-		end)
-	end
-
-	for _, player in Players:GetPlayers() do
-		onPlayerAdded(player)
-	end
-	Players.PlayerAdded:Connect(onPlayerAdded)
-	Players.PlayerRemoving:Connect(function(player)
-		if billboardGuis[player] then
-			billboardGuis[player]:Destroy()
-			billboardGuis[player] = nil
-		end
-		if updateConnections[player] then
-			updateConnections[player]:Disconnect()
-			updateConnections[player] = nil
-		end
-		if teamConnections[player] then
-			teamConnections[player]:Disconnect()
-			teamConnections[player] = nil
-		end
-	end)
-
-	button.MouseButton1Click:Connect(function()
-		namesVisible = not namesVisible
-		if namesVisible then
-			showAllOtherPlayerInfo()
-			button.Text = "Hide Info"
-		else
-			removeAllBillboards()
-			button.Text = "Show Info"
-		end
-	end)
-
-	-- Set initial button text
-	button.Text = "Show Info"
-
-
-end
-local function MGSAJAB_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.PvP.B1Test.ToggleButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleButton"
-	script.Parent = Converted["_B1Test"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-
-	local safeModeOn = false
-
-	local function updateButton()
-		if safeModeOn then
-			button.Text = "Aimbot Selected: ON"
-		else
-			button.Text = "Aimbot Selected: OFF"
-		end
-	end
-
-	button.MouseButton1Click:Connect(function()
-		safeModeOn = not safeModeOn
-		updateButton()
-	end)
-
-	-- Initialize button state on script start
-	updateButton()
-
-
-end
-local function JPPTJQP_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.PvP.C1Test.ToggleButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleButton"
-	script.Parent = Converted["_C1Test"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-
-	local safeModeOn = false
-
-	local function updateButton()
-		if safeModeOn then
-			button.Text = "Lock Mobs: ON"
-		else
-			button.Text = "Lock Mobs: OFF"
-		end
-	end
-
-	button.MouseButton1Click:Connect(function()
-		safeModeOn = not safeModeOn
-		updateButton()
-	end)
-
-	-- Initialize button state on script start
-	updateButton()
-
-
-end
-local function QZVHHRB_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.PvP.E1.ToggleButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleButton"
-	script.Parent = Converted["_E1"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-
-	local safeModeOn = true
-
-	local function updateButton()
-		if safeModeOn then
-			button.Text = "Show Aimbot Info: ON"
-			script.Parent.Parent.Parent.Parent.Main.Visible = true
-		else
-			button.Text = "Show Aimbot Info: OFF"
-			script.Parent.Parent.Parent.Parent.Main.Visible = false
-		end
-	end
-
-	button.MouseButton1Click:Connect(function()
-		safeModeOn = not safeModeOn
-		updateButton()
-	end)
-
-	-- Initialize button state on script start
-	updateButton()
-
-
-end
-local function WGHIZC_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.PvP.D.ToggleButton
-	local script = Instance.new("LocalScript")
-	script.Name = "ToggleButton"
-	script.Parent = Converted["_D"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-
-	local safeModeOn = false
-
-	local function updateButton()
-		if safeModeOn then
-			button.Text = "Lock Aimbot: ON"
-		else
-			button.Text = "Lock Aimbot: OFF"
-		end
-	end
-
-	button.MouseButton1Click:Connect(function()
-		safeModeOn = not safeModeOn
-		updateButton()
-	end)
-
-	-- Initialize button state on script start
-	updateButton()
-
-
-end
-local function WMQA_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.Setting.D.ConfirmAndRemoveScreenGui
-	local script = Instance.new("LocalScript")
-	script.Name = "ConfirmAndRemoveScreenGui"
-	script.Parent = Converted["_D1"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function KJRMTY_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Setting.E.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_E"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
 	local button = script.Parent
 	local clickedOnce = false
 	local timerRunning = false
 	local originalText = button.Text
-
+	
 	button.MouseButton1Click:Connect(function()
 		if not clickedOnce then
 			button.Text = "Are you sure?"
 			clickedOnce = true
 			timerRunning = true
-
+	
 			-- Start timer to revert text if not clicked again
 			task.spawn(function()
 				task.wait(3)
@@ -3433,43 +3219,162 @@ local function WMQA_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame
 			end
 		end
 	end)
-
-
+	
+	
 end
-local function HXZUPXV_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TP.TPTweeningHandle
-	local script = Instance.new("LocalScript")
-	script.Name = "TPTweeningHandle"
-	script.Parent = Converted["_TP"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function ANPUZZC_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Setting.C.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton6"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	script.Parent.MouseButton1Down:Connect(function()
+		script.Parent.Parent.Parent.AFrame.TextBox.Text = script.Parent.Text
+	end)
+end
+local function YCFS_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Setting.C.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton7"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	script.Parent.MouseButton1Down:Connect(function()
+		script.Parent.Parent.Parent.AFrame.TextBox.Text = script.Parent.Text
+	end)
+end
+local function TQTBAWG_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Setting.B.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton8"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	script.Parent.MouseButton1Down:Connect(function()
+		script.Parent.Parent.Parent.AFrame.TextBox.Text = script.Parent.Text
+	end)
+end
+local function GFULUWQ_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Setting.B.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton9"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	script.Parent.MouseButton1Down:Connect(function()
+		script.Parent.Parent.Parent.AFrame.TextBox.Text = script.Parent.Text
+	end)
+end
+local function SLJSX_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Setting.B.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton10"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	script.Parent.MouseButton1Down:Connect(function()
+		script.Parent.Parent.Parent.AFrame.TextBox.Text = script.Parent.Text
+	end)
+end
+local function JVUYBLG_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Setting.B.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton11"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	script.Parent.MouseButton1Down:Connect(function()
+		script.Parent.Parent.Parent.AFrame.TextBox.Text = script.Parent.Text
+	end)
+end
+local function IXFEG_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.Setting.B.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton12"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	script.Parent.MouseButton1Down:Connect(function()
+		script.Parent.Parent.Parent.AFrame.TextBox.Text = script.Parent.Text
+	end)
+end
+local function GXIE_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.TP.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TP"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
 	local tpFrame = script.Parent
-
+	
 	local Players = game:GetService("Players")
 	local LocalPlayer = Players.LocalPlayer
-
+	
 	local INITIAL_MOVE_SPEED = 365 -- studs per second
 	local BOOSTED_MOVE_SPEED = INITIAL_MOVE_SPEED * 1.5 -- studs per second
 	local BOOST_DISTANCE = 400 -- studs
-
+	
 	tpFrame.Parent.Setting.AFrame.TextBox.Changed:Connect(function()
 		INITIAL_MOVE_SPEED = tonumber(tpFrame.Parent.Setting.AFrame.TextBox.Text) or 10
 		BOOSTED_MOVE_SPEED = INITIAL_MOVE_SPEED * 1.5 
 	end)
-
+	
 	tpFrame.Parent.Setting.BFrame.TextBox.Changed:Connect(function()
 		BOOST_DISTANCE = tonumber(tpFrame.Parent.Setting.BFrame.TextBox.Text) or 0
 	end)
-
+	
 	local currentTweenCoroutine = nil
 	local tweenCancelFlag = false
-
+	
 	-- Function to stop current tween
 	local function StopTween()
 		tweenCancelFlag = true
@@ -3478,43 +3383,43 @@ local function HXZUPXV_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			currentTweenCoroutine = nil
 		end
 	end
-
+	
 	-- Function to smoothly move character to target position, with speed boost when close
 	local function moveCharacterTo(character, targetPosition)
 		StopTween() -- Cancel any previous tween
 		tweenCancelFlag = false
-
+	
 		local function tweenFunc()
 			local rootPart = character:FindFirstChild("HumanoidRootPart")
 			if not rootPart then return end
-
+	
 			local startPos = rootPart.Position
-
+	
 			local currentSpeed = INITIAL_MOVE_SPEED
-
+	
 			while true do
 				if tweenCancelFlag then break end
 				if not character.Parent then break end
 				local rootPart = character:FindFirstChild("HumanoidRootPart")
 				if not rootPart then break end
-
+	
 				local currentPos = rootPart.Position
 				local distanceToTarget = (targetPosition - currentPos).Magnitude
-
+	
 				-- Check for speed boost
 				if distanceToTarget < BOOST_DISTANCE then
 					currentSpeed = BOOSTED_MOVE_SPEED
 				else
 					currentSpeed = INITIAL_MOVE_SPEED
 				end
-
+	
 				-- If close enough, snap to target and break
 				local dt = task.wait()
 				if distanceToTarget < currentSpeed * dt then
 					character:PivotTo(CFrame.new(targetPosition))
 					break
 				end
-
+	
 				-- Move towards target
 				local step = currentSpeed * dt
 				local moveVec = (targetPosition - currentPos).Unit * step
@@ -3523,11 +3428,11 @@ local function HXZUPXV_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			end
 			currentTweenCoroutine = nil
 		end
-
+	
 		currentTweenCoroutine = coroutine.create(tweenFunc)
 		coroutine.resume(currentTweenCoroutine)
 	end
-
+	
 	-- Listen for Event fired from TpPlr buttons
 	local TPEvent = tpFrame.Event
 	TPEvent.Event:Connect(function(targetPosition)
@@ -3541,34 +3446,34 @@ local function HXZUPXV_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			end
 		end
 	end)
-
+	
 	local function TextLabelToVector3(textLabel)
 		if not textLabel or not textLabel.Text then
 			warn("Invalid TextLabel")
 			return Vector3.new()
 		end
-
+	
 		-- Split the text by commas
 		local parts = string.split(textLabel.Text, ",")
 		if #parts < 3 then
 			warn("Text must be in format: X, Y, Z")
 			return Vector3.new()
 		end
-
+	
 		-- Convert parts to numbers
 		local x = tonumber(parts[1])
 		local y = tonumber(parts[2])
 		local z = tonumber(parts[3])
-
+	
 		if not (x and y and z) then
 			warn("Text must contain valid numbers")
 			return Vector3.new()
 		end
-
+	
 		return Vector3.new(x, y, z)
 	end
-
-
+	
+	
 	-- Connect all TPTweening buttons
 	for _, child in tpFrame:GetChildren() do
 		if child:IsA("TextButton") then
@@ -3583,7 +3488,7 @@ local function HXZUPXV_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			end
 		end
 	end
-
+	
 	-- Connect StopTween button
 	local stopButton = tpFrame.A
 	if stopButton and stopButton:IsA("TextButton") then
@@ -3591,236 +3496,91 @@ local function HXZUPXV_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Fr
 			StopTween()
 		end)
 	end
-
-
+	
 end
-local function RGKMS_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TP.Claste on the sea.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_Claste on the sea"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
+local function DVMZY_fake_script() -- Fake Script: StarterGui.ScreenGui.Frame.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_Frame"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
+
+	local function CloseUI()
+		script.Parent.Main.Visible = false
+		script.Parent.TP.Visible = false
+		script.Parent.TpPlr.Visible = false
+		script.Parent.PvP.Visible = false
+		script.Parent.Setting.Visible = false
+		script.Parent.NPC.Visible = false
 	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(-5086, 315, -3159)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
+	
+	script.Parent.MainButton.Main.MouseButton1Click:Connect(function()
+		CloseUI()
+		script.Parent.Main.Visible = true
 	end)
-
-
-end
-local function NJDTJ_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TP.ZTest1.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_ZTest1"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(919, 125, 32946)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
+	
+	script.Parent.MainButton.Tp.MouseButton1Click:Connect(function()
+		CloseUI()
+		script.Parent.TP.Visible = true
 	end)
-
-
-end
-local function HEENVS_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TP.ZTest2.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_ZTest2"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(-288, 306, 601)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
+	
+	script.Parent.MainButton.TpPlr.MouseButton1Click:Connect(function()
+		CloseUI()
+		script.Parent.TpPlr.Visible = true
 	end)
-
-
-end
-local function ZSLPT_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TP.ManTP.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_ManTP"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(-12466, 376, -7542)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
+	
+	script.Parent.MainButton.PvP.MouseButton1Click:Connect(function()
+		CloseUI()
+		script.Parent.PvP.Visible = true
 	end)
-
-
-end
-local function ZOLAW_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TP.Mansion.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_Mansion"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(-12466, 376, -7542)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
+	
+	script.Parent.MainButton.Set.MouseButton1Down:Connect(function()
+		CloseUI()
+		script.Parent.Setting.Visible = true
 	end)
-
-
-end
-local function UGMGFD_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TP.ZTest3.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_ZTest31"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(-288, 306, 601)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
+	
+	script.Parent.MainButton.NPC.MouseButton1Down:Connect(function()
+		CloseUI()
+		script.Parent.NPC.Visible = true
 	end)
-
-
 end
-local function ELTT_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Frame.TP.Hydra.TeleportOnClickLocalOnly
-	local script = Instance.new("LocalScript")
-	script.Name = "TeleportOnClickLocalOnly"
-	script.Parent = Converted["_Hydra"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
-
-	local button = script.Parent
-	local targetPosition = Vector3.new(5663, 1013, -336)
-
-	button.MouseButton1Click:Connect(function()
-		local Players = game:GetService("Players")
-		local LocalPlayer = Players.LocalPlayer
-		if LocalPlayer and LocalPlayer.Character then
-			local character = LocalPlayer.Character
-			-- Move the character to the target position using PivotTo
-			character:PivotTo(CFrame.new(targetPosition))
-		end
-	end)
-
-
-end
-local function ZNDTT_fake_script() -- Fake Script: StarterGui.BloxFruitTest.TextButton.LocalScript
-	local script = Instance.new("LocalScript")
-	script.Name = "LocalScript"
-	script.Parent = Converted["_TextButton6"]
-	local req = require
-	local require = function(obj)
-		local fake = fake_module_scripts[obj]
-		if fake then
-			return fake()
-		end
-		return req(obj)
-	end
+local function OXMBXSC_fake_script() -- Fake Script: StarterGui.ScreenGui.TextButton.LocalScript
+    local script = Instance.new("LocalScript")
+    script.Name = "LocalScript"
+    script.Parent = Converted["_TextButton13"]
+    local req = require
+    local require = function(obj)
+        local fake = fake_module_scripts[obj]
+        if fake then
+            return fake()
+        end
+        return req(obj)
+    end
 
 	local TweenService = game:GetService("TweenService")
 	local Open = true
 	local frame = script.Parent.Parent:FindFirstChild("Frame")
 	local button = script.Parent
-
+	
 	-- Store the original size of the frame
 	local originalSize = frame.Size
 	local tweenTime = 0.3
-
+	
 	local canClick = true
 	local cooldownTime = 0.3
-
+	
 	button.MouseButton1Down:Connect(function()
 		if not canClick then
 			return
 		end
 		canClick = false
-
+	
 		if Open == false then
 			local tween = TweenService:Create(frame, TweenInfo.new(tweenTime), {Size = originalSize})
 			tween:Play()
@@ -3835,46 +3595,35 @@ local function ZNDTT_fake_script() -- Fake Script: StarterGui.BloxFruitTest.Text
 			task.wait(tweenTime)
 			frame.Visible = false
 		end
-
+	
 		task.wait(cooldownTime)
 		canClick = true
 	end)
-
-
 end
 
-coroutine.wrap(ISYR_fake_script)()
-coroutine.wrap(MVZVU_fake_script)()
-coroutine.wrap(ESJIYJ_fake_script)()
-coroutine.wrap(OGDHU_fake_script)()
-coroutine.wrap(JMBD_fake_script)()
-coroutine.wrap(PAFKX_fake_script)()
-coroutine.wrap(ILUBWTN_fake_script)()
-coroutine.wrap(EDVQG_fake_script)()
-coroutine.wrap(TJDTC_fake_script)()
-coroutine.wrap(HNYEPPZ_fake_script)()
-coroutine.wrap(MHVUWN_fake_script)()
-coroutine.wrap(DJOUKRZ_fake_script)()
-coroutine.wrap(WQAC_fake_script)()
-coroutine.wrap(SZFFD_fake_script)()
-coroutine.wrap(COIXWZ_fake_script)()
-coroutine.wrap(VQKBKO_fake_script)()
-coroutine.wrap(BNMYVAQ_fake_script)()
-coroutine.wrap(OYYASW_fake_script)()
-coroutine.wrap(ATQEOU_fake_script)()
-coroutine.wrap(IQLY_fake_script)()
-coroutine.wrap(IPDLLK_fake_script)()
-coroutine.wrap(MGSAJAB_fake_script)()
-coroutine.wrap(JPPTJQP_fake_script)()
-coroutine.wrap(QZVHHRB_fake_script)()
-coroutine.wrap(WGHIZC_fake_script)()
-coroutine.wrap(WMQA_fake_script)()
-coroutine.wrap(HXZUPXV_fake_script)()
-coroutine.wrap(RGKMS_fake_script)()
-coroutine.wrap(NJDTJ_fake_script)()
-coroutine.wrap(HEENVS_fake_script)()
-coroutine.wrap(ZSLPT_fake_script)()
-coroutine.wrap(ZOLAW_fake_script)()
-coroutine.wrap(UGMGFD_fake_script)()
-coroutine.wrap(ELTT_fake_script)()
-coroutine.wrap(ZNDTT_fake_script)()
+coroutine.wrap(PTPQ_fake_script)()
+coroutine.wrap(HTKJ_fake_script)()
+coroutine.wrap(MTLM_fake_script)()
+coroutine.wrap(QVITUV_fake_script)()
+coroutine.wrap(FFOEIA_fake_script)()
+coroutine.wrap(PGFNG_fake_script)()
+coroutine.wrap(QKSA_fake_script)()
+coroutine.wrap(JTADL_fake_script)()
+coroutine.wrap(KYXONVW_fake_script)()
+coroutine.wrap(SBTOLM_fake_script)()
+coroutine.wrap(SHOBTWL_fake_script)()
+coroutine.wrap(NMHS_fake_script)()
+coroutine.wrap(XNDJW_fake_script)()
+coroutine.wrap(WODTP_fake_script)()
+coroutine.wrap(BPCA_fake_script)()
+coroutine.wrap(KJRMTY_fake_script)()
+coroutine.wrap(ANPUZZC_fake_script)()
+coroutine.wrap(YCFS_fake_script)()
+coroutine.wrap(TQTBAWG_fake_script)()
+coroutine.wrap(GFULUWQ_fake_script)()
+coroutine.wrap(SLJSX_fake_script)()
+coroutine.wrap(JVUYBLG_fake_script)()
+coroutine.wrap(IXFEG_fake_script)()
+coroutine.wrap(GXIE_fake_script)()
+coroutine.wrap(DVMZY_fake_script)()
+coroutine.wrap(OXMBXSC_fake_script)()
