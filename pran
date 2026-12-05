@@ -15,19 +15,6 @@ Event:FireServer(
 end)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -47,13 +34,13 @@ local STOP_DISTANCE = 0.5
 local RETARGET_DISTANCE = 1
 local UPDATE_INTERVAL = 0.05
 local TARGET_SCAN_INTERVAL = 0.25
-local ATTACK_COOLDOWN = 0.5
+local ATTACK_COOLDOWN = 0.1
 local MAX_TARGET_DISTANCE = math.huge
 
 local ROTATION_OFFSET = 0
 
 -- Sudden vertical movement detection
-local MAX_VERTICAL_JUMP = 2.5
+local MAX_VERTICAL_JUMP = 5
 local VERTICAL_CHECK_WINDOW = 0.25
 local RECOVERY_HEIGHT = 2
 
