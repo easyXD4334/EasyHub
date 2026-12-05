@@ -25,8 +25,8 @@ local Player = Players.LocalPlayer
 -- CONFIGURATION
 --------------------------------------------------
 
-local SPEED = 30
-local OFFSET = Vector3.new(0, 0, 4)
+local SPEED = 20
+local OFFSET = Vector3.new(0, 0, 0)
 
 local ACTIVATION_DISTANCE = 10
 local STOP_DISTANCE = 0.5
@@ -36,7 +36,7 @@ local TARGET_SCAN_INTERVAL = 0.25
 local ATTACK_COOLDOWN = 0.5
 local MAX_TARGET_DISTANCE = math.huge
 
-local ENABLE_HOVER = true
+local ENABLE_HOVER = false
 local ROTATION_OFFSET = 0
 
 -- Sudden vertical movement detection
