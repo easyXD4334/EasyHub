@@ -1,5 +1,3 @@
---21:38 5/12/2569
-
 loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
 
 local UserInputService = game:GetService("UserInputService")
@@ -45,7 +43,7 @@ local Player = Players.LocalPlayer
 local SPEED = 40
 local OFFSET = Vector3.new(0, 0, 1)
 
-local ACTIVATION_DISTANCE = 7
+local ACTIVATION_DISTANCE = 5
 local STOP_DISTANCE = 0.5
 local RETARGET_DISTANCE = 1
 local UPDATE_INTERVAL = 0.05
@@ -55,12 +53,12 @@ local MAX_TARGET_DISTANCE = math.huge
 
 local ROTATION_OFFSET = 0
 
--- Vertical movement detection
+-- Sudden vertical movement detection
 local MAX_VERTICAL_JUMP = 5
 local VERTICAL_CHECK_WINDOW = 0.25
 local RECOVERY_HEIGHT = 2
 
--- Nearby animal and ghost detection
+-- Auto Z settings
 local NEARBY_RADIUS = 20
 local NEARBY_THRESHOLD = 3
 local NEARBY_CHECK_INTERVAL = 0.2
@@ -87,6 +85,8 @@ local OriginalAutoRotate
 
 local AnimalEnabled = false
 local GhostEnabled = false
+local BanditEnabled = false
+
 local AutoZEnabled = true
 local AutoFEnabled = true
 
@@ -105,6 +105,7 @@ local LastZ = -math.huge
 local NearbyCount = 0
 local NearbyAnimals = 0
 local NearbyGhosts = 0
+local NearbyBandits = 0
 
 local FHeld = false
 local CrowdTriggered = false
@@ -117,7 +118,9 @@ local TrackedTarget
 local HeightHistory = {}
 
 local function IsEnabled()
-    return AnimalEnabled or GhostEnabled
+    return AnimalEnabled
+        or GhostEnabled
+        or BanditEnabled
 end
 
 --------------------------------------------------
@@ -130,33 +133,35 @@ end
 
 local function GetGhostsFolder()
     local ghosts = workspace:FindFirstChild("Ghosts")
-
     return ghosts and ghosts:FindFirstChild("Normal")
+end
+
+local function GetBanditsFolder()
+    return workspace:FindFirstChild("Bandits")
+        or workspace:FindFirstChild("bandits")
 end
 
 local function GetEnabledSources()
     local sources = {}
 
-    if AnimalEnabled then
-        local animals = GetAnimalsFolder()
-
-        if animals then
-            table.insert(sources, animals)
+    local function AddSource(enabled, folder)
+        if enabled and folder then
+            table.insert(sources, folder)
         end
     end
 
-    if GhostEnabled then
-        local ghosts = GetGhostsFolder()
-
-        if ghosts then
-            table.insert(sources, ghosts)
-        end
-    end
+    AddSource(AnimalEnabled, GetAnimalsFolder())
+    AddSource(GhostEnabled, GetGhostsFolder())
+    AddSource(BanditEnabled, GetBanditsFolder())
 
     return sources
 end
 
 local function IsInEnabledSource(target)
+    if not target then
+        return false
+    end
+
     for _, source in ipairs(GetEnabledSources()) do
         if target == source
             or target:IsDescendantOf(source) then
@@ -194,7 +199,7 @@ local function GetTargetRoot(target)
 end
 
 --------------------------------------------------
--- CHECK WHETHER ENTITY IS ALIVE
+-- ENTITY HEALTH VALIDATION
 --------------------------------------------------
 
 local function IsAlive(target)
@@ -205,7 +210,7 @@ local function IsAlive(target)
         return false
     end
 
-    -- Ignore player characters.
+    -- Ignore actual player characters.
     if Players:GetPlayerFromCharacter(target) then
         return false
     end
@@ -226,8 +231,10 @@ local function IsAlive(target)
     local healthValue = target:FindFirstChild("Health")
 
     if healthValue
-        and (healthValue:IsA("NumberValue")
-            or healthValue:IsA("IntValue"))
+        and (
+            healthValue:IsA("NumberValue")
+            or healthValue:IsA("IntValue")
+        )
         and healthValue.Value <= 0 then
 
         return false
@@ -313,53 +320,51 @@ local function HoldF(state)
 end
 
 --------------------------------------------------
--- COUNT NEARBY ANIMALS AND GHOSTS ONLY
+-- COUNT NEARBY ENTITIES
 --------------------------------------------------
 
 local function CountNearbyEntities()
     if not Root or not Root.Parent then
-        return 0, 0, 0
+        return 0, 0, 0, 0
     end
 
-    local animals = 0
-    local ghosts = 0
     local counted = {}
 
-    local function IsNearby(target)
-        if counted[target] then
-            return false
-        end
+    local function CountFolder(folder)
+        local count = 0
 
-        counted[target] = true
+        ScanEntities(folder, function(target)
+            if counted[target] then
+                return
+            end
 
-        local targetRoot = GetTargetRoot(target)
+            local targetRoot = GetTargetRoot(target)
 
-        if not targetRoot then
-            return false
-        end
+            if not targetRoot then
+                return
+            end
 
-        local distance = (
-            targetRoot.Position - Root.Position
-        ).Magnitude
+            local distance = (
+                targetRoot.Position - Root.Position
+            ).Magnitude
 
-        return distance <= NEARBY_RADIUS
+            if distance <= NEARBY_RADIUS then
+                counted[target] = true
+                count += 1
+            end
+        end)
+
+        return count
     end
 
-    -- Count all living animals.
-    ScanEntities(GetAnimalsFolder(), function(target)
-        if IsNearby(target) then
-            animals += 1
-        end
-    end)
+    local animals = CountFolder(GetAnimalsFolder())
+    local ghosts = CountFolder(GetGhostsFolder())
+    local bandits = CountFolder(GetBanditsFolder())
 
-    -- Count all living normal ghosts.
-    ScanEntities(GetGhostsFolder(), function(target)
-        if IsNearby(target) then
-            ghosts += 1
-        end
-    end)
-
-    return animals + ghosts, animals, ghosts
+    return animals + ghosts + bandits,
+        animals,
+        ghosts,
+        bandits
 end
 
 --------------------------------------------------
@@ -372,6 +377,7 @@ local function ResetAutomaticActions()
     NearbyCount = 0
     NearbyAnimals = 0
     NearbyGhosts = 0
+    NearbyBandits = 0
 
     CrowdTriggered = false
     LastNearbyCheck = -math.huge
@@ -388,7 +394,7 @@ local function UpdateAutomaticActions()
         return
     end
 
-    -- Hold F while farming is enabled.
+    -- Hold F while any farming mode is active.
     HoldF(AutoFEnabled)
 
     local now = os.clock()
@@ -399,10 +405,12 @@ local function UpdateAutomaticActions()
 
     LastNearbyCheck = now
 
-    NearbyCount, NearbyAnimals, NearbyGhosts =
-        CountNearbyEntities()
+    NearbyCount,
+    NearbyAnimals,
+    NearbyGhosts,
+    NearbyBandits = CountNearbyEntities()
 
-    -- Z triggers when 4 or more entities are nearby.
+    -- Trigger Z when 4 or more entities are nearby.
     if AutoZEnabled and NearbyCount > NEARBY_THRESHOLD then
 
         if not CrowdTriggered
@@ -436,8 +444,8 @@ ScreenGui.ResetOnSpawn = false
 ScreenGui.Parent = PlayerGui
 
 local Frame = Instance.new("Frame")
-Frame.Size = UDim2.fromOffset(260, 445)
-Frame.Position = UDim2.new(1, -275, 0.5, -222)
+Frame.Size = UDim2.fromOffset(280, 520)
+Frame.Position = UDim2.new(1, -295, 0.5, -260)
 Frame.BackgroundColor3 = Color3.fromRGB(23, 23, 27)
 Frame.BorderSizePixel = 0
 Frame.Parent = ScreenGui
@@ -474,10 +482,28 @@ local TargetLabel = CreateLabel("Target: None", 35, 13)
 local DistanceLabel = CreateLabel("Distance: --", 60, 12)
 local ModeLabel = CreateLabel("Mode: Disabled", 85, 12)
 local HeightLabel = CreateLabel("Y Axis: Free", 110, 12)
-local NearbyLabel = CreateLabel("Nearby: 0", 135, 12)
-local EntityLabel = CreateLabel("Animals: 0 | Ghosts: 0", 160, 12)
-local FLabel = CreateLabel("F Action: Released", 185, 12)
-local ZLabel = CreateLabel("Z Action: Standby", 210, 12)
+
+local NearbyLabel = CreateLabel(
+    "Nearby Entities: 0", 135, 12
+)
+
+local EntityLabel = CreateLabel(
+    "Animals: 0 | Ghosts: 0", 160, 12
+)
+
+local BanditLabel = CreateLabel(
+    "Bandits: 0", 185, 12
+)
+
+local FLabel = CreateLabel(
+    "F Action: Released", 210, 12
+)
+
+local ZLabel = CreateLabel(
+    "Z Action: Standby", 235, 12
+)
+
+HeightLabel.TextColor3 = Color3.fromRGB(80, 220, 130)
 
 local function CreateButton(text, y)
     local button = Instance.new("TextButton")
@@ -498,10 +524,11 @@ local function CreateButton(text, y)
     return button
 end
 
-local AnimalButton = CreateButton("Animal Farm", 245)
-local GhostButton = CreateButton("Ghost Farm", 295)
-local AutoZButton = CreateButton("Auto Z", 345)
-local AutoFButton = CreateButton("Auto F", 395)
+local AnimalButton = CreateButton("Animal Farm", 270)
+local GhostButton = CreateButton("Ghost Farm", 320)
+local BanditButton = CreateButton("Bandit Farm", 370)
+local AutoZButton = CreateButton("Auto Z", 420)
+local AutoFButton = CreateButton("Auto F", 470)
 
 --------------------------------------------------
 -- MOVEMENT MANAGEMENT
@@ -596,7 +623,9 @@ local function IsSkipped(target)
         return true
     end
 
-    if targetRoot.Position.Y <= originalHeight + RECOVERY_HEIGHT then
+    if targetRoot.Position.Y
+        <= originalHeight + RECOVERY_HEIGHT then
+
         SkippedTargets[target] = nil
         return false
     end
@@ -620,7 +649,8 @@ local function DetectVerticalJump(target)
     end
 
     while #HeightHistory > 0
-        and now - HeightHistory[1].Time > VERTICAL_CHECK_WINDOW do
+        and now - HeightHistory[1].Time
+            > VERTICAL_CHECK_WINDOW do
 
         table.remove(HeightHistory, 1)
     end
@@ -677,7 +707,6 @@ local function FindNearestTarget()
     local nearestDistance = MAX_TARGET_DISTANCE
 
     for _, source in ipairs(GetEnabledSources()) do
-
         ScanEntities(source, function(target)
             if not IsValidTarget(target) then
                 return
@@ -719,6 +748,8 @@ local function FaceTarget(position, targetRoot)
     )
 
     local direction = lookPosition - position
+
+    -- Preserve jumping and falling velocity.
     local velocity = Root.AssemblyLinearVelocity
 
     if direction.Magnitude > 0.001 then
@@ -735,12 +766,12 @@ local function FaceTarget(position, targetRoot)
             * Root.CFrame.Rotation
     end
 
-    -- Preserve normal jumping and falling velocity.
     Root.AssemblyLinearVelocity = velocity
 end
 
 --------------------------------------------------
 -- HORIZONTAL CFRAME TWEEN
+-- X/Z ONLY, Y AXIS REMAINS FREE
 --------------------------------------------------
 
 local function TweenToTarget(targetRoot)
@@ -829,7 +860,19 @@ end
 --------------------------------------------------
 
 local function GetTargetType(target)
+    if not target then
+        return "None"
+    end
+
+    local bandits = GetBanditsFolder()
     local ghosts = GetGhostsFolder()
+
+    if bandits and (
+        target == bandits
+        or target:IsDescendantOf(bandits)
+    ) then
+        return "Bandit"
+    end
 
     if ghosts and (
         target == ghosts
@@ -846,7 +889,9 @@ end
 --------------------------------------------------
 
 local function UpdateButton(button, name, state)
-    button.Text = name .. ": " .. (state and "ON" or "OFF")
+    button.Text = name .. ": " .. (
+        state and "ON" or "OFF"
+    )
 
     button.BackgroundColor3 = state
         and Color3.fromRGB(35, 150, 75)
@@ -854,20 +899,43 @@ local function UpdateButton(button, name, state)
 end
 
 local function UpdateUI()
-    UpdateButton(AnimalButton, "Animal Farm", AnimalEnabled)
-    UpdateButton(GhostButton, "Ghost Farm", GhostEnabled)
-    UpdateButton(AutoZButton, "Auto Z", AutoZEnabled)
-    UpdateButton(AutoFButton, "Auto F", AutoFEnabled)
+    UpdateButton(
+        AnimalButton, "Animal Farm", AnimalEnabled
+    )
 
-    if AnimalEnabled and GhostEnabled then
-        ModeLabel.Text = "Mode: Animals + Ghosts"
-    elseif AnimalEnabled then
-        ModeLabel.Text = "Mode: Animals"
-    elseif GhostEnabled then
-        ModeLabel.Text = "Mode: Ghosts"
-    else
-        ModeLabel.Text = "Mode: Disabled"
+    UpdateButton(
+        GhostButton, "Ghost Farm", GhostEnabled
+    )
+
+    UpdateButton(
+        BanditButton, "Bandit Farm", BanditEnabled
+    )
+
+    UpdateButton(
+        AutoZButton, "Auto Z", AutoZEnabled
+    )
+
+    UpdateButton(
+        AutoFButton, "Auto F", AutoFEnabled
+    )
+
+    local modes = {}
+
+    if AnimalEnabled then
+        table.insert(modes, "Animals")
     end
+
+    if GhostEnabled then
+        table.insert(modes, "Ghosts")
+    end
+
+    if BanditEnabled then
+        table.insert(modes, "Bandits")
+    end
+
+    ModeLabel.Text = #modes > 0
+        and ("Mode: " .. table.concat(modes, " + "))
+        or "Mode: Disabled"
 
     if IsEnabled()
         and IsValidTarget(CurrentTarget)
@@ -919,6 +987,11 @@ local function UpdateUI()
         NearbyGhosts
     )
 
+    BanditLabel.Text = string.format(
+        "Bandits: %d",
+        NearbyBandits
+    )
+
     FLabel.Text = FHeld
         and "F Action: Held"
         or "F Action: Released"
@@ -945,6 +1018,7 @@ local function UpdateFarmState()
         ResetTarget()
         ResetAutomaticActions()
         RestoreRotation()
+
     elseif not IsValidTarget(CurrentTarget) then
         ResetTarget()
     end
@@ -960,6 +1034,11 @@ end)
 
 GhostButton.Activated:Connect(function()
     GhostEnabled = not GhostEnabled
+    UpdateFarmState()
+end)
+
+BanditButton.Activated:Connect(function()
+    BanditEnabled = not BanditEnabled
     UpdateFarmState()
 end)
 
@@ -1011,7 +1090,6 @@ HeartbeatConnection = RunService.Heartbeat:Connect(function()
 
     local now = os.clock()
 
-    -- Count animals and ghosts, update Z and F.
     UpdateAutomaticActions()
 
     if not IsEnabled()
@@ -1054,6 +1132,7 @@ HeartbeatConnection = RunService.Heartbeat:Connect(function()
 
         if now - LastTargetScan >= TARGET_SCAN_INTERVAL then
             LastTargetScan = now
+
             CurrentTarget = FindNearestTarget()
 
             if CurrentTarget then
@@ -1084,15 +1163,20 @@ HeartbeatConnection = RunService.Heartbeat:Connect(function()
     end
 
     --------------------------------------------------
-    -- HORIZONTAL MOVEMENT AND ROTATION
+    -- HORIZONTAL MOVEMENT
     --------------------------------------------------
 
     DisableAutoRotate()
 
     if now - LastMovementUpdate >= UPDATE_INTERVAL then
         LastMovementUpdate = now
+
         TweenToTarget(targetRoot)
     end
+
+    --------------------------------------------------
+    -- CONTINUOUS FACING AND FREE Y AXIS
+    --------------------------------------------------
 
     local position = Root.Position
 
