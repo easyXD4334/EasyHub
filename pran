@@ -14,6 +14,20 @@ Event:FireServer(
     end
 end)
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -25,10 +39,10 @@ local Player = Players.LocalPlayer
 -- CONFIGURATION
 --------------------------------------------------
 
-local SPEED = 20
+local SPEED = 40
 local OFFSET = Vector3.new(0, 0, 0)
 
-local ACTIVATION_DISTANCE = 10
+local ACTIVATION_DISTANCE = 7
 local STOP_DISTANCE = 0.5
 local RETARGET_DISTANCE = 1
 local UPDATE_INTERVAL = 0.05
@@ -36,11 +50,10 @@ local TARGET_SCAN_INTERVAL = 0.25
 local ATTACK_COOLDOWN = 0.5
 local MAX_TARGET_DISTANCE = math.huge
 
-local ENABLE_HOVER = false
 local ROTATION_OFFSET = 0
 
 -- Sudden vertical movement detection
-local MAX_VERTICAL_JUMP = 5
+local MAX_VERTICAL_JUMP = 2.5
 local VERTICAL_CHECK_WINDOW = 0.25
 local RECOVERY_HEIGHT = 2
 
@@ -70,9 +83,6 @@ local CurrentTarget
 local CurrentTween
 local TweenValue
 local TweenDestination
-
-local HoverAttachment
-local HoverForce
 
 local LastAttack = -math.huge
 local LastTargetScan = -math.huge
@@ -192,9 +202,11 @@ Title.Font = Enum.Font.GothamBold
 
 local TargetLabel = CreateLabel("Target: None", 35, 13)
 local DistanceLabel = CreateLabel("Distance: --", 60, 12)
-local HoverLabel = CreateLabel("Hover: Disabled", 85, 12)
-local FacingLabel = CreateLabel("Facing: Disabled", 110, 12)
-local ModeLabel = CreateLabel("Mode: Disabled", 135, 12)
+local FacingLabel = CreateLabel("Facing: Disabled", 85, 12)
+local ModeLabel = CreateLabel("Mode: Disabled", 110, 12)
+local HeightLabel = CreateLabel("Y Axis: Free", 135, 12)
+
+HeightLabel.TextColor3 = Color3.fromRGB(80, 220, 130)
 
 local function CreateButton(text, y)
     local button = Instance.new("TextButton")
@@ -237,57 +249,6 @@ local function StopMovement()
 end
 
 --------------------------------------------------
--- ANTI-GRAVITY
---------------------------------------------------
-
-local function SetHover(state)
-    if not state
-        or not ENABLE_HOVER
-        or not Root
-        or not Root.Parent
-        or Root.Anchored then
-
-        if HoverForce then
-            HoverForce:Destroy()
-            HoverForce = nil
-        end
-
-        if HoverAttachment then
-            HoverAttachment:Destroy()
-            HoverAttachment = nil
-        end
-
-        return
-    end
-
-    if not HoverAttachment then
-        HoverAttachment = Instance.new("Attachment")
-        HoverAttachment.Name = "AutoFarmHoverAttachment"
-        HoverAttachment.Parent = Root
-    end
-
-    if not HoverForce then
-        HoverForce = Instance.new("VectorForce")
-        HoverForce.Name = "AutoFarmHoverForce"
-        HoverForce.Attachment0 = HoverAttachment
-
-        HoverForce.RelativeTo =
-            Enum.ActuatorRelativeTo.World
-
-        HoverForce.ApplyAtCenterOfMass = true
-        HoverForce.Parent = Root
-
-        Root.AssemblyLinearVelocity = Vector3.zero
-    end
-
-    HoverForce.Force = Vector3.new(
-        0,
-        Root.AssemblyMass * workspace.Gravity,
-        0
-    )
-end
-
---------------------------------------------------
 -- CHARACTER MANAGEMENT
 --------------------------------------------------
 
@@ -297,6 +258,18 @@ local function RestoreRotation()
         and OriginalAutoRotate ~= nil then
 
         Humanoid.AutoRotate = OriginalAutoRotate
+    end
+
+    OriginalAutoRotate = nil
+end
+
+local function DisableAutoRotate()
+    if Humanoid and Humanoid.Parent then
+        if OriginalAutoRotate == nil then
+            OriginalAutoRotate = Humanoid.AutoRotate
+        end
+
+        Humanoid.AutoRotate = false
     end
 end
 
@@ -313,19 +286,23 @@ end
 
 local function SetupCharacter(character)
     ResetTarget()
-    SetHover(false)
     RestoreRotation()
 
     Character = character
-    Humanoid = character:WaitForChild("Humanoid")
-    Root = character:WaitForChild("HumanoidRootPart")
+    Humanoid = nil
+    Root = nil
 
-    OriginalAutoRotate = Humanoid.AutoRotate
-    LastAttack = -math.huge
+    local newHumanoid = character:WaitForChild("Humanoid")
+    local newRoot = character:WaitForChild("HumanoidRootPart")
 
-    if IsEnabled() then
-        Humanoid.AutoRotate = false
+    if Player.Character ~= character then
+        return
     end
+
+    Humanoid = newHumanoid
+    Root = newRoot
+
+    LastAttack = -math.huge
 end
 
 --------------------------------------------------
@@ -368,7 +345,6 @@ local function IsSkipped(target)
         return true
     end
 
-    -- Allow the target again after it returns.
     if targetRoot.Position.Y
         <= originalHeight + RECOVERY_HEIGHT then
 
@@ -473,7 +449,7 @@ local function IsValidTarget(target)
 end
 
 --------------------------------------------------
--- FIND NEAREST ANIMAL OR GHOST
+-- FIND NEAREST TARGET
 --------------------------------------------------
 
 local function FindNearestTarget()
@@ -541,6 +517,9 @@ local function FaceTarget(position, targetRoot)
 
     local direction = lookPosition - position
 
+    -- Preserve normal physics velocity.
+    local originalVelocity = Root.AssemblyLinearVelocity
+
     if direction.Magnitude > 0.001 then
         Root.CFrame = CFrame.lookAt(
             position,
@@ -554,10 +533,14 @@ local function FaceTarget(position, targetRoot)
         Root.CFrame = CFrame.new(position)
             * Root.CFrame.Rotation
     end
+
+    -- Preserve jumping and falling velocity.
+    Root.AssemblyLinearVelocity = originalVelocity
 end
 
 --------------------------------------------------
--- SMOOTH CFRAME TWEEN
+-- HORIZONTAL CFRAME TWEEN
+-- X/Z ONLY - Y USES NORMAL PHYSICS
 --------------------------------------------------
 
 local function TweenToTarget(targetRoot)
@@ -570,11 +553,24 @@ local function TweenToTarget(targetRoot)
         return
     end
 
-    local destination =
+    local targetPosition =
         targetRoot.CFrame:PointToWorldSpace(OFFSET)
 
+    -- Store horizontal coordinates only.
+    local destination = Vector3.new(
+        targetPosition.X,
+        0,
+        targetPosition.Z
+    )
+
+    local currentPosition = Vector3.new(
+        Root.Position.X,
+        0,
+        Root.Position.Z
+    )
+
     local distance = (
-        destination - Root.Position
+        destination - currentPosition
     ).Magnitude
 
     if distance <= STOP_DISTANCE then
@@ -594,8 +590,10 @@ local function TweenToTarget(targetRoot)
 
     StopMovement()
 
+    -- This value contains X/Z movement only.
+    -- Its Y coordinate is never applied to the player.
     TweenValue = Instance.new("CFrameValue")
-    TweenValue.Value = Root.CFrame
+    TweenValue.Value = CFrame.new(currentPosition)
 
     TweenDestination = destination
 
@@ -691,7 +689,8 @@ local function UpdateUI()
         ModeLabel.Text = "Mode: Disabled"
     end
 
-    if IsEnabled() and IsValidTarget(CurrentTarget)
+    if IsEnabled()
+        and IsValidTarget(CurrentTarget)
         and Root and Root.Parent then
 
         local targetRoot = GetTargetRoot(CurrentTarget)
@@ -726,14 +725,13 @@ local function UpdateUI()
             Color3.fromRGB(160, 160, 160)
     end
 
-    if HoverForce and HoverForce.Parent then
-        HoverLabel.Text = "Hover: Active"
-        HoverLabel.TextColor3 =
-            Color3.fromRGB(80, 220, 130)
+    if Root and Root.Parent then
+        HeightLabel.Text = string.format(
+            "Y Axis: Free | %.1f",
+            Root.Position.Y
+        )
     else
-        HoverLabel.Text = "Hover: Disabled"
-        HoverLabel.TextColor3 =
-            Color3.fromRGB(160, 160, 160)
+        HeightLabel.Text = "Y Axis: Free"
     end
 end
 
@@ -741,22 +739,13 @@ end
 -- INDEPENDENT TOGGLES
 --------------------------------------------------
 
-local function UpdateFarmState(wasEnabled)
+local function UpdateFarmState()
     if IsEnabled() then
-        if not wasEnabled
-            and Humanoid and Humanoid.Parent then
-
-            OriginalAutoRotate = Humanoid.AutoRotate
-        end
-
-        -- Reset only if the current target is invalid
-        -- or its category has been disabled.
         if not IsValidTarget(CurrentTarget) then
             ResetTarget()
         end
     else
         ResetTarget()
-        SetHover(false)
         RestoreRotation()
     end
 
@@ -764,31 +753,25 @@ local function UpdateFarmState(wasEnabled)
 end
 
 AnimalButton.Activated:Connect(function()
-    local wasEnabled = IsEnabled()
-
     AnimalEnabled = not AnimalEnabled
-
-    UpdateFarmState(wasEnabled)
+    UpdateFarmState()
 end)
 
 GhostButton.Activated:Connect(function()
-    local wasEnabled = IsEnabled()
-
     GhostEnabled = not GhostEnabled
-
-    UpdateFarmState(wasEnabled)
+    UpdateFarmState()
 end)
 
 --------------------------------------------------
 -- INITIALIZATION
 --------------------------------------------------
 
-SetupCharacter(
-    Player.Character or Player.CharacterAdded:Wait()
-)
-
 local RespawnConnection =
     Player.CharacterAdded:Connect(SetupCharacter)
+
+if Player.Character then
+    SetupCharacter(Player.Character)
+end
 
 --------------------------------------------------
 -- MAIN HEARTBEAT LOOP
@@ -799,7 +782,6 @@ local HeartbeatConnection
 HeartbeatConnection = RunService.Heartbeat:Connect(function()
     if not ScreenGui.Parent then
         ResetTarget()
-        SetHover(false)
         RestoreRotation()
 
         RespawnConnection:Disconnect()
@@ -817,7 +799,6 @@ HeartbeatConnection = RunService.Heartbeat:Connect(function()
         or Humanoid.Health <= 0 then
 
         ResetTarget()
-        SetHover(false)
         RestoreRotation()
 
         if now - LastUIUpdate >= 0.1 then
@@ -856,13 +837,13 @@ HeartbeatConnection = RunService.Heartbeat:Connect(function()
 
             if CurrentTarget then
                 DetectVerticalJump(CurrentTarget)
+                LastMovementUpdate = -math.huge
             end
         end
     end
 
     if not CurrentTarget then
         StopMovement()
-        SetHover(false)
         RestoreRotation()
 
         if now - LastUIUpdate >= 0.1 then
@@ -877,25 +858,23 @@ HeartbeatConnection = RunService.Heartbeat:Connect(function()
 
     if not targetRoot then
         ResetTarget()
-        SetHover(false)
+        RestoreRotation()
         return
     end
 
     --------------------------------------------------
-    -- MAINTAIN HOVER
+    -- ROTATION CONTROL
     --------------------------------------------------
 
-    SetHover(true)
+    DisableAutoRotate()
 
-    Humanoid.AutoRotate = false
-
-    if ENABLE_HOVER then
-        Root.AssemblyLinearVelocity = Vector3.zero
-        Root.AssemblyAngularVelocity = Vector3.zero
-    end
+    -- No anti-gravity.
+    -- No anchoring.
+    -- No vertical velocity reset.
+    -- Normal Roblox gravity remains active.
 
     --------------------------------------------------
-    -- UPDATE TWEEN
+    -- UPDATE HORIZONTAL TWEEN
     --------------------------------------------------
 
     if now - LastMovementUpdate >= UPDATE_INTERVAL then
@@ -905,15 +884,25 @@ HeartbeatConnection = RunService.Heartbeat:Connect(function()
     end
 
     --------------------------------------------------
-    -- CONTINUOUS MOVEMENT AND ROTATION
+    -- APPLY X/Z ONLY
     --------------------------------------------------
 
     local position = Root.Position
 
     if TweenValue then
-        position = TweenValue.Value.Position
+        local tweenPosition = TweenValue.Value.Position
+
+        position = Vector3.new(
+            tweenPosition.X,
+
+            -- Read the latest physics-controlled height.
+            Root.Position.Y,
+
+            tweenPosition.Z
+        )
     end
 
+    -- Face target while preserving physics velocity.
     FaceTarget(position, targetRoot)
 
     --------------------------------------------------
@@ -940,6 +929,33 @@ HeartbeatConnection = RunService.Heartbeat:Connect(function()
 end)
 
 UpdateUI()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
