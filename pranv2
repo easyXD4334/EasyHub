@@ -43,7 +43,7 @@ local Player = Players.LocalPlayer
 local SPEED = 40
 local OFFSET = Vector3.new(0, 0, 1)
 
-local ACTIVATION_DISTANCE = 5
+local ACTIVATION_DISTANCE = 7
 local STOP_DISTANCE = 0.5
 local RETARGET_DISTANCE = 1
 local UPDATE_INTERVAL = 0.05
