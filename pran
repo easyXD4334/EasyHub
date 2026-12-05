@@ -1,0 +1,1296 @@
+--21:38 5/12/2569
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+
+local UserInputService = game:GetService("UserInputService")
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+
+    if input.KeyCode == Enum.KeyCode.E then
+        local Event = game:GetService("ReplicatedStorage").Systems.Combat.Remotes.SwordHit
+Event:FireServer(
+    1,
+    {}
+)
+    end
+end)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Player = Players.LocalPlayer
+
+--------------------------------------------------
+-- CONFIGURATION
+--------------------------------------------------
+
+local SPEED = 40
+local OFFSET = Vector3.new(0, 0, 1)
+
+local ACTIVATION_DISTANCE = 7
+local STOP_DISTANCE = 0.5
+local RETARGET_DISTANCE = 1
+local UPDATE_INTERVAL = 0.05
+local TARGET_SCAN_INTERVAL = 0.25
+local ATTACK_COOLDOWN = 0.1
+local MAX_TARGET_DISTANCE = math.huge
+
+local ROTATION_OFFSET = 0
+
+-- Vertical movement detection
+local MAX_VERTICAL_JUMP = 5
+local VERTICAL_CHECK_WINDOW = 0.25
+local RECOVERY_HEIGHT = 2
+
+-- Nearby animal and ghost detection
+local NEARBY_RADIUS = 20
+local NEARBY_THRESHOLD = 3
+local NEARBY_CHECK_INTERVAL = 0.2
+local Z_COOLDOWN = 2
+
+--------------------------------------------------
+-- COMBAT
+--------------------------------------------------
+
+local SwordHit = ReplicatedStorage
+    :WaitForChild("Systems")
+    :WaitForChild("Combat")
+    :WaitForChild("Remotes")
+    :WaitForChild("SwordHit")
+
+--------------------------------------------------
+-- VARIABLES
+--------------------------------------------------
+
+local Character
+local Humanoid
+local Root
+local OriginalAutoRotate
+
+local AnimalEnabled = false
+local GhostEnabled = false
+local AutoZEnabled = true
+local AutoFEnabled = true
+
+local CurrentTarget
+local CurrentTween
+local TweenValue
+local TweenDestination
+
+local LastAttack = -math.huge
+local LastTargetScan = -math.huge
+local LastMovementUpdate = -math.huge
+local LastUIUpdate = -math.huge
+local LastNearbyCheck = -math.huge
+local LastZ = -math.huge
+
+local NearbyCount = 0
+local NearbyAnimals = 0
+local NearbyGhosts = 0
+
+local FHeld = false
+local CrowdTriggered = false
+
+local SkippedTargets = setmetatable({}, {
+    __mode = "k"
+})
+
+local TrackedTarget
+local HeightHistory = {}
+
+local function IsEnabled()
+    return AnimalEnabled or GhostEnabled
+end
+
+--------------------------------------------------
+-- TARGET SOURCES
+--------------------------------------------------
+
+local function GetAnimalsFolder()
+    return workspace:FindFirstChild("Animals")
+end
+
+local function GetGhostsFolder()
+    local ghosts = workspace:FindFirstChild("Ghosts")
+
+    return ghosts and ghosts:FindFirstChild("Normal")
+end
+
+local function GetEnabledSources()
+    local sources = {}
+
+    if AnimalEnabled then
+        local animals = GetAnimalsFolder()
+
+        if animals then
+            table.insert(sources, animals)
+        end
+    end
+
+    if GhostEnabled then
+        local ghosts = GetGhostsFolder()
+
+        if ghosts then
+            table.insert(sources, ghosts)
+        end
+    end
+
+    return sources
+end
+
+local function IsInEnabledSource(target)
+    for _, source in ipairs(GetEnabledSources()) do
+        if target == source
+            or target:IsDescendantOf(source) then
+
+            return true
+        end
+    end
+
+    return false
+end
+
+--------------------------------------------------
+-- TARGET ROOT
+--------------------------------------------------
+
+local function GetTargetRoot(target)
+    if not target or not target:IsA("Model") then
+        return nil
+    end
+
+    for _, name in ipairs({
+        "HumanoidRootPart",
+        "RootPart",
+        "Torso",
+        "UpperTorso"
+    }) do
+        local part = target:FindFirstChild(name)
+
+        if part and part:IsA("BasePart") then
+            return part
+        end
+    end
+
+    return target.PrimaryPart
+end
+
+--------------------------------------------------
+-- CHECK WHETHER ENTITY IS ALIVE
+--------------------------------------------------
+
+local function IsAlive(target)
+    if not target
+        or not target.Parent
+        or not GetTargetRoot(target) then
+
+        return false
+    end
+
+    -- Ignore player characters.
+    if Players:GetPlayerFromCharacter(target) then
+        return false
+    end
+
+    local humanoid =
+        target:FindFirstChildOfClass("Humanoid")
+
+    if humanoid and humanoid.Health <= 0 then
+        return false
+    end
+
+    local health = target:GetAttribute("Health")
+
+    if typeof(health) == "number" and health <= 0 then
+        return false
+    end
+
+    local healthValue = target:FindFirstChild("Health")
+
+    if healthValue
+        and (healthValue:IsA("NumberValue")
+            or healthValue:IsA("IntValue"))
+        and healthValue.Value <= 0 then
+
+        return false
+    end
+
+    if target:GetAttribute("Dead") == true then
+        return false
+    end
+
+    return true
+end
+
+--------------------------------------------------
+-- ENTITY SCANNER
+--------------------------------------------------
+
+local function ScanEntities(container, callback)
+    if not container then
+        return
+    end
+
+    if container:IsA("Model")
+        and GetTargetRoot(container) then
+
+        if IsAlive(container) then
+            callback(container)
+        end
+
+        return
+    end
+
+    for _, child in ipairs(container:GetChildren()) do
+        if child:IsA("Folder") or child:IsA("Model") then
+            ScanEntities(child, callback)
+        end
+    end
+end
+
+--------------------------------------------------
+-- ACTION BRIDGE
+--------------------------------------------------
+
+local PlayerScripts = Player:WaitForChild("PlayerScripts")
+
+local Actions = PlayerScripts:FindFirstChild("AutoFarmActions")
+
+if not Actions then
+    Actions = Instance.new("Folder")
+    Actions.Name = "AutoFarmActions"
+    Actions.Parent = PlayerScripts
+end
+
+local function GetAction(name)
+    local action = Actions:FindFirstChild(name)
+
+    if not action then
+        action = Instance.new("BindableEvent")
+        action.Name = name
+        action.Parent = Actions
+    end
+
+    return action
+end
+
+local ZAction = GetAction("Z")
+local FAction = GetAction("F")
+
+Actions:SetAttribute("FHeld", false)
+
+local function TriggerZ()
+    ZAction:Fire()
+end
+
+local function HoldF(state)
+    if FHeld == state then
+        return
+    end
+
+    FHeld = state
+
+    Actions:SetAttribute("FHeld", state)
+    FAction:Fire(state)
+end
+
+--------------------------------------------------
+-- COUNT NEARBY ANIMALS AND GHOSTS ONLY
+--------------------------------------------------
+
+local function CountNearbyEntities()
+    if not Root or not Root.Parent then
+        return 0, 0, 0
+    end
+
+    local animals = 0
+    local ghosts = 0
+    local counted = {}
+
+    local function IsNearby(target)
+        if counted[target] then
+            return false
+        end
+
+        counted[target] = true
+
+        local targetRoot = GetTargetRoot(target)
+
+        if not targetRoot then
+            return false
+        end
+
+        local distance = (
+            targetRoot.Position - Root.Position
+        ).Magnitude
+
+        return distance <= NEARBY_RADIUS
+    end
+
+    -- Count all living animals.
+    ScanEntities(GetAnimalsFolder(), function(target)
+        if IsNearby(target) then
+            animals += 1
+        end
+    end)
+
+    -- Count all living normal ghosts.
+    ScanEntities(GetGhostsFolder(), function(target)
+        if IsNearby(target) then
+            ghosts += 1
+        end
+    end)
+
+    return animals + ghosts, animals, ghosts
+end
+
+--------------------------------------------------
+-- AUTOMATIC Z AND F
+--------------------------------------------------
+
+local function ResetAutomaticActions()
+    HoldF(false)
+
+    NearbyCount = 0
+    NearbyAnimals = 0
+    NearbyGhosts = 0
+
+    CrowdTriggered = false
+    LastNearbyCheck = -math.huge
+end
+
+local function UpdateAutomaticActions()
+    if not IsEnabled()
+        or not Humanoid
+        or Humanoid.Health <= 0
+        or not Root
+        or not Root.Parent then
+
+        ResetAutomaticActions()
+        return
+    end
+
+    -- Hold F while farming is enabled.
+    HoldF(AutoFEnabled)
+
+    local now = os.clock()
+
+    if now - LastNearbyCheck < NEARBY_CHECK_INTERVAL then
+        return
+    end
+
+    LastNearbyCheck = now
+
+    NearbyCount, NearbyAnimals, NearbyGhosts =
+        CountNearbyEntities()
+
+    -- Z triggers when 4 or more entities are nearby.
+    if AutoZEnabled and NearbyCount > NEARBY_THRESHOLD then
+
+        if not CrowdTriggered
+            and now - LastZ >= Z_COOLDOWN then
+
+            LastZ = now
+            CrowdTriggered = true
+
+            TriggerZ()
+        end
+    else
+        CrowdTriggered = false
+    end
+end
+
+--------------------------------------------------
+-- USER INTERFACE
+--------------------------------------------------
+
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+local OldGui = PlayerGui:FindFirstChild("AnimalAutoFarm")
+
+if OldGui then
+    OldGui:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "AnimalAutoFarm"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.fromOffset(260, 445)
+Frame.Position = UDim2.new(1, -275, 0.5, -222)
+Frame.BackgroundColor3 = Color3.fromRGB(23, 23, 27)
+Frame.BorderSizePixel = 0
+Frame.Parent = ScreenGui
+
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0, 12)
+Corner.Parent = Frame
+
+local Stroke = Instance.new("UIStroke")
+Stroke.Color = Color3.fromRGB(65, 65, 75)
+Stroke.Thickness = 1
+Stroke.Parent = Frame
+
+local function CreateLabel(text, y, size)
+    local label = Instance.new("TextLabel")
+
+    label.Size = UDim2.new(1, -20, 0, 25)
+    label.Position = UDim2.fromOffset(10, y)
+    label.BackgroundTransparency = 1
+    label.Text = text
+    label.TextColor3 = Color3.fromRGB(200, 200, 200)
+    label.Font = Enum.Font.Gotham
+    label.TextSize = size
+    label.TextTruncate = Enum.TextTruncate.AtEnd
+    label.Parent = Frame
+
+    return label
+end
+
+local Title = CreateLabel("Auto Farm", 5, 18)
+Title.Font = Enum.Font.GothamBold
+
+local TargetLabel = CreateLabel("Target: None", 35, 13)
+local DistanceLabel = CreateLabel("Distance: --", 60, 12)
+local ModeLabel = CreateLabel("Mode: Disabled", 85, 12)
+local HeightLabel = CreateLabel("Y Axis: Free", 110, 12)
+local NearbyLabel = CreateLabel("Nearby: 0", 135, 12)
+local EntityLabel = CreateLabel("Animals: 0 | Ghosts: 0", 160, 12)
+local FLabel = CreateLabel("F Action: Released", 185, 12)
+local ZLabel = CreateLabel("Z Action: Standby", 210, 12)
+
+local function CreateButton(text, y)
+    local button = Instance.new("TextButton")
+
+    button.Size = UDim2.new(1, -20, 0, 40)
+    button.Position = UDim2.fromOffset(10, y)
+    button.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
+    button.Text = text
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 14
+    button.Parent = Frame
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 8)
+    corner.Parent = button
+
+    return button
+end
+
+local AnimalButton = CreateButton("Animal Farm", 245)
+local GhostButton = CreateButton("Ghost Farm", 295)
+local AutoZButton = CreateButton("Auto Z", 345)
+local AutoFButton = CreateButton("Auto F", 395)
+
+--------------------------------------------------
+-- MOVEMENT MANAGEMENT
+--------------------------------------------------
+
+local function StopMovement()
+    if CurrentTween then
+        CurrentTween:Cancel()
+        CurrentTween = nil
+    end
+
+    if TweenValue then
+        TweenValue:Destroy()
+        TweenValue = nil
+    end
+
+    TweenDestination = nil
+end
+
+local function RestoreRotation()
+    if Humanoid
+        and Humanoid.Parent
+        and OriginalAutoRotate ~= nil then
+
+        Humanoid.AutoRotate = OriginalAutoRotate
+    end
+
+    OriginalAutoRotate = nil
+end
+
+local function DisableAutoRotate()
+    if Humanoid and Humanoid.Parent then
+        if OriginalAutoRotate == nil then
+            OriginalAutoRotate = Humanoid.AutoRotate
+        end
+
+        Humanoid.AutoRotate = false
+    end
+end
+
+local function ResetTarget()
+    StopMovement()
+
+    CurrentTarget = nil
+    TrackedTarget = nil
+    HeightHistory = {}
+
+    LastTargetScan = -math.huge
+    LastMovementUpdate = -math.huge
+end
+
+--------------------------------------------------
+-- CHARACTER MANAGEMENT
+--------------------------------------------------
+
+local function SetupCharacter(character)
+    ResetTarget()
+    ResetAutomaticActions()
+    RestoreRotation()
+
+    Character = character
+    Humanoid = nil
+    Root = nil
+
+    local newHumanoid = character:WaitForChild("Humanoid")
+    local newRoot = character:WaitForChild("HumanoidRootPart")
+
+    if Player.Character ~= character then
+        return
+    end
+
+    Humanoid = newHumanoid
+    Root = newRoot
+
+    LastAttack = -math.huge
+end
+
+--------------------------------------------------
+-- VERTICAL MOVEMENT DETECTION
+--------------------------------------------------
+
+local function IsSkipped(target)
+    local originalHeight = SkippedTargets[target]
+
+    if originalHeight == nil then
+        return false
+    end
+
+    local targetRoot = GetTargetRoot(target)
+
+    if not targetRoot then
+        return true
+    end
+
+    if targetRoot.Position.Y <= originalHeight + RECOVERY_HEIGHT then
+        SkippedTargets[target] = nil
+        return false
+    end
+
+    return true
+end
+
+local function DetectVerticalJump(target)
+    local targetRoot = GetTargetRoot(target)
+
+    if not targetRoot then
+        return false
+    end
+
+    local now = os.clock()
+    local currentY = targetRoot.Position.Y
+
+    if TrackedTarget ~= target then
+        TrackedTarget = target
+        HeightHistory = {}
+    end
+
+    while #HeightHistory > 0
+        and now - HeightHistory[1].Time > VERTICAL_CHECK_WINDOW do
+
+        table.remove(HeightHistory, 1)
+    end
+
+    local lowestY = currentY
+
+    for _, sample in ipairs(HeightHistory) do
+        lowestY = math.min(lowestY, sample.Y)
+    end
+
+    if currentY - lowestY > MAX_VERTICAL_JUMP then
+        SkippedTargets[target] = lowestY
+
+        TrackedTarget = nil
+        HeightHistory = {}
+
+        return true
+    end
+
+    table.insert(HeightHistory, {
+        Time = now,
+        Y = currentY
+    })
+
+    return false
+end
+
+--------------------------------------------------
+-- TARGET VALIDATION
+--------------------------------------------------
+
+local function IsValidTarget(target)
+    if not IsAlive(target) then
+        return false
+    end
+
+    if not IsInEnabledSource(target) then
+        return false
+    end
+
+    return not IsSkipped(target)
+end
+
+--------------------------------------------------
+-- FIND NEAREST TARGET
+--------------------------------------------------
+
+local function FindNearestTarget()
+    if not Root then
+        return nil
+    end
+
+    local nearestTarget
+    local nearestDistance = MAX_TARGET_DISTANCE
+
+    for _, source in ipairs(GetEnabledSources()) do
+
+        ScanEntities(source, function(target)
+            if not IsValidTarget(target) then
+                return
+            end
+
+            local targetRoot = GetTargetRoot(target)
+
+            local distance = (
+                targetRoot.Position - Root.Position
+            ).Magnitude
+
+            if distance < nearestDistance then
+                nearestDistance = distance
+                nearestTarget = target
+            end
+        end)
+    end
+
+    return nearestTarget
+end
+
+--------------------------------------------------
+-- CONTINUOUS TARGET FACING
+--------------------------------------------------
+
+local function FaceTarget(position, targetRoot)
+    if not Root
+        or not Root.Parent
+        or not targetRoot
+        or not targetRoot.Parent then
+
+        return
+    end
+
+    local lookPosition = Vector3.new(
+        targetRoot.Position.X,
+        position.Y,
+        targetRoot.Position.Z
+    )
+
+    local direction = lookPosition - position
+    local velocity = Root.AssemblyLinearVelocity
+
+    if direction.Magnitude > 0.001 then
+        Root.CFrame = CFrame.lookAt(
+            position,
+            lookPosition
+        ) * CFrame.Angles(
+            0,
+            math.rad(ROTATION_OFFSET),
+            0
+        )
+    else
+        Root.CFrame = CFrame.new(position)
+            * Root.CFrame.Rotation
+    end
+
+    -- Preserve normal jumping and falling velocity.
+    Root.AssemblyLinearVelocity = velocity
+end
+
+--------------------------------------------------
+-- HORIZONTAL CFRAME TWEEN
+--------------------------------------------------
+
+local function TweenToTarget(targetRoot)
+    if not Root
+        or not Root.Parent
+        or not targetRoot
+        or not targetRoot.Parent then
+
+        StopMovement()
+        return
+    end
+
+    local targetPosition =
+        targetRoot.CFrame:PointToWorldSpace(OFFSET)
+
+    local destination = Vector3.new(
+        targetPosition.X,
+        0,
+        targetPosition.Z
+    )
+
+    local currentPosition = Vector3.new(
+        Root.Position.X,
+        0,
+        Root.Position.Z
+    )
+
+    local distance = (
+        destination - currentPosition
+    ).Magnitude
+
+    if distance <= STOP_DISTANCE then
+        StopMovement()
+        return
+    end
+
+    if CurrentTween
+        and CurrentTween.PlaybackState
+            == Enum.PlaybackState.Playing
+        and TweenDestination
+        and (destination - TweenDestination).Magnitude
+            < RETARGET_DISTANCE then
+
+        return
+    end
+
+    StopMovement()
+
+    TweenValue = Instance.new("CFrameValue")
+    TweenValue.Value = CFrame.new(currentPosition)
+
+    TweenDestination = destination
+
+    CurrentTween = TweenService:Create(
+        TweenValue,
+        TweenInfo.new(
+            distance / SPEED,
+            Enum.EasingStyle.Linear
+        ),
+        {
+            Value = CFrame.new(destination)
+        }
+    )
+
+    CurrentTween:Play()
+end
+
+--------------------------------------------------
+-- AUTOMATIC ATTACK
+--------------------------------------------------
+
+local function Attack()
+    local now = os.clock()
+
+    if now - LastAttack < ATTACK_COOLDOWN then
+        return
+    end
+
+    LastAttack = now
+
+    SwordHit:FireServer(1, {})
+end
+
+--------------------------------------------------
+-- TARGET TYPE
+--------------------------------------------------
+
+local function GetTargetType(target)
+    local ghosts = GetGhostsFolder()
+
+    if ghosts and (
+        target == ghosts
+        or target:IsDescendantOf(ghosts)
+    ) then
+        return "Ghost"
+    end
+
+    return "Animal"
+end
+
+--------------------------------------------------
+-- UPDATE INTERFACE
+--------------------------------------------------
+
+local function UpdateButton(button, name, state)
+    button.Text = name .. ": " .. (state and "ON" or "OFF")
+
+    button.BackgroundColor3 = state
+        and Color3.fromRGB(35, 150, 75)
+        or Color3.fromRGB(180, 50, 50)
+end
+
+local function UpdateUI()
+    UpdateButton(AnimalButton, "Animal Farm", AnimalEnabled)
+    UpdateButton(GhostButton, "Ghost Farm", GhostEnabled)
+    UpdateButton(AutoZButton, "Auto Z", AutoZEnabled)
+    UpdateButton(AutoFButton, "Auto F", AutoFEnabled)
+
+    if AnimalEnabled and GhostEnabled then
+        ModeLabel.Text = "Mode: Animals + Ghosts"
+    elseif AnimalEnabled then
+        ModeLabel.Text = "Mode: Animals"
+    elseif GhostEnabled then
+        ModeLabel.Text = "Mode: Ghosts"
+    else
+        ModeLabel.Text = "Mode: Disabled"
+    end
+
+    if IsEnabled()
+        and IsValidTarget(CurrentTarget)
+        and Root and Root.Parent then
+
+        local targetRoot = GetTargetRoot(CurrentTarget)
+
+        TargetLabel.Text = string.format(
+            "[%s] %s",
+            GetTargetType(CurrentTarget),
+            CurrentTarget.Name
+        )
+
+        DistanceLabel.Text = string.format(
+            "Distance: %.1f studs",
+            (targetRoot.Position - Root.Position).Magnitude
+        )
+    else
+        TargetLabel.Text = IsEnabled()
+            and "Target: Searching..."
+            or "Target: None"
+
+        DistanceLabel.Text = "Distance: --"
+    end
+
+    if Root and Root.Parent then
+        HeightLabel.Text = string.format(
+            "Y Axis: Free | %.1f",
+            Root.Position.Y
+        )
+    else
+        HeightLabel.Text = "Y Axis: Free"
+    end
+
+    NearbyLabel.Text = string.format(
+        "Nearby Entities: %d (%d studs)",
+        NearbyCount,
+        NEARBY_RADIUS
+    )
+
+    NearbyLabel.TextColor3 =
+        NearbyCount > NEARBY_THRESHOLD
+        and Color3.fromRGB(255, 100, 100)
+        or Color3.fromRGB(200, 200, 200)
+
+    EntityLabel.Text = string.format(
+        "Animals: %d | Ghosts: %d",
+        NearbyAnimals,
+        NearbyGhosts
+    )
+
+    FLabel.Text = FHeld
+        and "F Action: Held"
+        or "F Action: Released"
+
+    FLabel.TextColor3 = FHeld
+        and Color3.fromRGB(80, 220, 130)
+        or Color3.fromRGB(160, 160, 160)
+
+    if not AutoZEnabled then
+        ZLabel.Text = "Z Action: Disabled"
+    elseif CrowdTriggered then
+        ZLabel.Text = "Z Action: Triggered"
+    else
+        ZLabel.Text = "Z Action: Standby"
+    end
+end
+
+--------------------------------------------------
+-- TOGGLE BUTTONS
+--------------------------------------------------
+
+local function UpdateFarmState()
+    if not IsEnabled() then
+        ResetTarget()
+        ResetAutomaticActions()
+        RestoreRotation()
+    elseif not IsValidTarget(CurrentTarget) then
+        ResetTarget()
+    end
+
+    UpdateAutomaticActions()
+    UpdateUI()
+end
+
+AnimalButton.Activated:Connect(function()
+    AnimalEnabled = not AnimalEnabled
+    UpdateFarmState()
+end)
+
+GhostButton.Activated:Connect(function()
+    GhostEnabled = not GhostEnabled
+    UpdateFarmState()
+end)
+
+AutoZButton.Activated:Connect(function()
+    AutoZEnabled = not AutoZEnabled
+
+    CrowdTriggered = false
+    LastNearbyCheck = -math.huge
+
+    UpdateAutomaticActions()
+    UpdateUI()
+end)
+
+AutoFButton.Activated:Connect(function()
+    AutoFEnabled = not AutoFEnabled
+
+    UpdateAutomaticActions()
+    UpdateUI()
+end)
+
+--------------------------------------------------
+-- INITIALIZATION
+--------------------------------------------------
+
+local RespawnConnection =
+    Player.CharacterAdded:Connect(SetupCharacter)
+
+if Player.Character then
+    SetupCharacter(Player.Character)
+end
+
+--------------------------------------------------
+-- MAIN HEARTBEAT LOOP
+--------------------------------------------------
+
+local HeartbeatConnection
+
+HeartbeatConnection = RunService.Heartbeat:Connect(function()
+    if not ScreenGui.Parent then
+        ResetTarget()
+        ResetAutomaticActions()
+        RestoreRotation()
+
+        RespawnConnection:Disconnect()
+        HeartbeatConnection:Disconnect()
+
+        return
+    end
+
+    local now = os.clock()
+
+    -- Count animals and ghosts, update Z and F.
+    UpdateAutomaticActions()
+
+    if not IsEnabled()
+        or not Humanoid
+        or not Root
+        or not Root.Parent
+        or Humanoid.Health <= 0 then
+
+        ResetTarget()
+        RestoreRotation()
+
+        if now - LastUIUpdate >= 0.1 then
+            LastUIUpdate = now
+            UpdateUI()
+        end
+
+        return
+    end
+
+    --------------------------------------------------
+    -- SKIP SUDDENLY AIRBORNE TARGETS
+    --------------------------------------------------
+
+    if IsValidTarget(CurrentTarget)
+        and DetectVerticalJump(CurrentTarget) then
+
+        ResetTarget()
+    end
+
+    --------------------------------------------------
+    -- FIND TARGET
+    --------------------------------------------------
+
+    if not IsValidTarget(CurrentTarget) then
+        StopMovement()
+
+        CurrentTarget = nil
+        TrackedTarget = nil
+        HeightHistory = {}
+
+        if now - LastTargetScan >= TARGET_SCAN_INTERVAL then
+            LastTargetScan = now
+            CurrentTarget = FindNearestTarget()
+
+            if CurrentTarget then
+                DetectVerticalJump(CurrentTarget)
+                LastMovementUpdate = -math.huge
+            end
+        end
+    end
+
+    if not CurrentTarget then
+        StopMovement()
+        RestoreRotation()
+
+        if now - LastUIUpdate >= 0.1 then
+            LastUIUpdate = now
+            UpdateUI()
+        end
+
+        return
+    end
+
+    local targetRoot = GetTargetRoot(CurrentTarget)
+
+    if not targetRoot then
+        ResetTarget()
+        RestoreRotation()
+        return
+    end
+
+    --------------------------------------------------
+    -- HORIZONTAL MOVEMENT AND ROTATION
+    --------------------------------------------------
+
+    DisableAutoRotate()
+
+    if now - LastMovementUpdate >= UPDATE_INTERVAL then
+        LastMovementUpdate = now
+        TweenToTarget(targetRoot)
+    end
+
+    local position = Root.Position
+
+    if TweenValue then
+        local tweenPosition = TweenValue.Value.Position
+
+        position = Vector3.new(
+            tweenPosition.X,
+            Root.Position.Y,
+            tweenPosition.Z
+        )
+    end
+
+    FaceTarget(position, targetRoot)
+
+    --------------------------------------------------
+    -- ATTACK
+    --------------------------------------------------
+
+    local targetDistance = (
+        targetRoot.Position - Root.Position
+    ).Magnitude
+
+    if targetDistance <= ACTIVATION_DISTANCE then
+        Attack()
+    end
+
+    --------------------------------------------------
+    -- UPDATE INTERFACE
+    --------------------------------------------------
+
+    if now - LastUIUpdate >= 0.1 then
+        LastUIUpdate = now
+        UpdateUI()
+    end
+end)
+
+UpdateUI()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+local MAX_DISTANCE = 250
+local FIRE_DELAY = 0 -- seconds between shots (raise if you get kicked/throttled)
+
+local function GetAnimalsFolder()
+	return workspace:FindFirstChild("Animals")
+end
+
+local function GetGhostsFolder()
+	local ghosts = workspace:FindFirstChild("Ghosts")
+	return ghosts and ghosts:FindFirstChild("Normal")
+end
+
+local function GetNearestCharacter()
+	local localCharacter = LocalPlayer.Character
+	local localRoot = localCharacter and localCharacter:FindFirstChild("HumanoidRootPart")
+	if not localRoot then
+		return nil
+	end
+
+	local folders = { GetAnimalsFolder(), GetGhostsFolder() }
+	local nearestCharacter = nil
+	local nearestDistance = MAX_DISTANCE
+
+	for _, folder in ipairs(folders) do
+		if folder then
+			for _, character in ipairs(folder:GetChildren()) do
+				if character:IsA("Model") then
+					local root = character:FindFirstChild("HumanoidRootPart")
+					local humanoid = character:FindFirstChildOfClass("Humanoid")
+
+					if root and humanoid and humanoid.Health > 0 then
+						local distance = (localRoot.Position - root.Position).Magnitude
+						if distance <= nearestDistance then
+							nearestDistance = distance
+							nearestCharacter = character
+						end
+					end
+				end
+			end
+		end
+	end
+
+	return nearestCharacter, nearestCharacter and nearestDistance or nil
+end
+
+-- GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "CustomButtonGui"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+local Button = Instance.new("TextButton")
+Button.Name = "SquareButton"
+Button.Size = UDim2.fromOffset(60, 60)
+Button.Position = UDim2.new(1, -75, 0.5, 0)
+Button.AnchorPoint = Vector2.zero
+Button.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+Button.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button.Text = "OFF"
+Button.TextSize = 16
+Button.Font = Enum.Font.GothamBold
+Button.BorderSizePixel = 0
+Button.Parent = ScreenGui
+
+-- Toggle logic
+local enabled = false
+
+local function FireAtNearest()
+	local character = LocalPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+
+	local target = GetNearestCharacter()
+	local targetRoot = target and target:FindFirstChild("HumanoidRootPart")
+	if not targetRoot then
+		return
+	end
+
+local Event = game:GetService("ReplicatedStorage").Systems.Combat.Remotes.DuoGunsShot
+Event:FireServer(
+    "Left",
+    targetRoot.Position
+)
+end
+
+local function SetVisual()
+	Button.Text = enabled and "ON" or "OFF"
+	Button.BackgroundColor3 = enabled and Color3.fromRGB(0, 150, 60) or Color3.fromRGB(35, 35, 35)
+end
+
+-- Reload button
+local ReloadButton = Instance.new("TextButton")
+ReloadButton.Name = "ReloadButton"
+ReloadButton.Size = UDim2.fromOffset(60, 60)
+ReloadButton.Position = UDim2.new(1, -75, 0.5, 70) -- directly below the toggle button
+ReloadButton.AnchorPoint = Vector2.zero
+ReloadButton.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+ReloadButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ReloadButton.Text = "RELOAD"
+ReloadButton.TextSize = 12
+ReloadButton.Font = Enum.Font.GothamBold
+ReloadButton.BorderSizePixel = 0
+ReloadButton.Parent = ScreenGui
+
+ReloadButton.MouseButton1Click:Connect(function()
+	local character = LocalPlayer.Character
+	
+-- This code was generated by Cobalt
+-- https://gitlab.com/upio/cobalt
+
+local Event = game:GetService("ReplicatedStorage").Systems.Combat.Remotes.GunReload
+Event:FireServer(
+    game:GetService("Players").LocalPlayer.Character["Black DuoGun"],
+    1
+)
+end)
+
+Button.MouseButton1Click:Connect(function()
+	enabled = not enabled
+	SetVisual()
+
+	if enabled then
+		task.spawn(function()
+			while enabled do
+				pcall(FireAtNearest)
+				task.wait(FIRE_DELAY)
+			end
+		end)
+	end
+end)
