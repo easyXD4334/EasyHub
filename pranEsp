@@ -1,0 +1,157 @@
+local Players = game:GetService("Players")
+
+local Player = Players.LocalPlayer
+
+-- Configuration
+local TARGET_SIZE = Vector3.new(2, 0.4, 2)
+local SIZE_TOLERANCE = 0.01
+local SCAN_INTERVAL = 1
+local UPDATE_INTERVAL = 0.1
+local MAX_DISTANCE = 10000
+
+local VALID_ACTIONS = {
+    "dig",
+    "open chest"
+}
+
+local TrackedParts = {}
+
+-- Check part size
+local function IsCorrectSize(part)
+    return (part.Size - TARGET_SIZE).Magnitude <= SIZE_TOLERANCE
+end
+
+-- Check ProximityPrompt ActionText
+local function IsValidAction(text)
+    text = string.lower(text)
+
+    for _, action in ipairs(VALID_ACTIONS) do
+        if string.sub(text, 1, #action) == action then
+            return true
+        end
+    end
+
+    return false
+end
+
+-- Validate target part
+local function FindValidPrompt(part)
+    if not part:IsA("BasePart") then
+        return nil
+    end
+
+    if not IsCorrectSize(part) then
+        return nil
+    end
+
+    local attachmentCount = 0
+    local promptCount = 0
+    local foundPrompt
+
+    for _, object in ipairs(part:GetDescendants()) do
+        if object:IsA("Attachment") then
+            attachmentCount += 1
+
+        elseif object:IsA("ProximityPrompt") then
+            promptCount += 1
+            foundPrompt = object
+        end
+    end
+
+    if attachmentCount ~= 1 or promptCount ~= 1 then
+        return nil
+    end
+
+    if foundPrompt and IsValidAction(foundPrompt.ActionText) then
+        return foundPrompt
+    end
+
+    return nil
+end
+
+-- Create distance display
+local function CreateDisplay(part, prompt)
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "DistanceDisplay"
+    billboard.Adornee = part
+    billboard.Size = UDim2.fromOffset(200, 50)
+    billboard.StudsOffset = Vector3.new(0, 2, 0)
+    billboard.AlwaysOnTop = true
+    billboard.MaxDistance = MAX_DISTANCE
+    billboard.Parent = part
+
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.fromScale(1, 1)
+    label.BackgroundTransparency = 1
+    label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label.TextStrokeTransparency = 0
+    label.TextSize = 16
+    label.Font = Enum.Font.GothamBold
+    label.Parent = billboard
+
+    TrackedParts[part] = {
+        Billboard = billboard,
+        Label = label,
+        Prompt = prompt
+    }
+end
+
+-- Remove distance display
+local function RemoveDisplay(part)
+    local data = TrackedParts[part]
+
+    if data then
+        data.Billboard:Destroy()
+        TrackedParts[part] = nil
+    end
+end
+
+-- Automatically scan Workspace
+task.spawn(function()
+    while true do
+        for _, object in ipairs(workspace:GetDescendants()) do
+            if object:IsA("BasePart") and not TrackedParts[object] then
+                local prompt = FindValidPrompt(object)
+
+                if prompt then
+                    CreateDisplay(object, prompt)
+                end
+            end
+        end
+
+        for part, data in pairs(TrackedParts) do
+            if not part:IsDescendantOf(workspace)
+                or FindValidPrompt(part) ~= data.Prompt then
+
+                RemoveDisplay(part)
+            end
+        end
+
+        task.wait(SCAN_INTERVAL)
+    end
+end)
+
+-- Update distances
+task.spawn(function()
+    while true do
+        local character = Player.Character
+        local root = character
+            and character:FindFirstChild("HumanoidRootPart")
+
+        for part, data in pairs(TrackedParts) do
+            data.Billboard.Enabled = root ~= nil
+
+            if root and part:IsDescendantOf(workspace) then
+                local distance = (root.Position - part.Position).Magnitude
+
+                data.Label.Text = string.format(
+                    "%s\n%.1f Studs",
+                    data.Prompt.ActionText,
+                    distance
+                )
+            end
+        end
+
+        task.wait(UPDATE_INTERVAL)
+    end
+end)
